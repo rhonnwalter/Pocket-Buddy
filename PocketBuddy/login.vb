@@ -6,9 +6,12 @@ Public Class login
 
     Private Sub login_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         connect()
+        passwordBox.PasswordChar = "*"
     End Sub
 
     Private Sub showpasschckbox_CheckedChanged(sender As Object, e As EventArgs) Handles showpasschckbox.CheckedChanged
+
+
         If showpasschckbox.Checked = True Then
             passwordBox.PasswordChar = ""
         Else

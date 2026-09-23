@@ -170,6 +170,13 @@ Public Class Form1
         Dim existingname As Boolean = False
         Dim existingUsername As Boolean = False
         Dim hasCapital As Boolean = (passwordBox.Text <> passwordBox.Text.ToLower())
+        Dim hasNumber As Boolean = False
+
+        For i As Integer = 1 To passwordBox.Text.Length
+            If IsNumeric(Mid(passwordBox.Text, i, 1)) Then
+                hasNumber = True
+            End If
+        Next
 
         query = "Select * from USER_INFORMATION"
         cmd = New SqlCommand(query, sqlconn)
@@ -208,9 +215,12 @@ Public Class Form1
             MsgBox("Password should be at least 6 Characters", MsgBoxStyle.Critical)
         ElseIf hasCapital = False Then
             MsgBox("Password must have at least one capital letter", MsgBoxStyle.Critical)
+        ElseIf hasNumber = False Then
+            MsgBox("Password must have at least one number", MsgBoxStyle.Critical)
         ElseIf passwordBox.Text = "" Then
             MsgBox("Please enter a password", MsgBoxStyle.Critical)
-
+        ElseIf confirmpassBox.Text <> passwordBox.Text Then
+            MsgBox("Password Does not Match", MsgBoxStyle.Critical)
 
         Else
             adddata()
@@ -227,15 +237,7 @@ Public Class Form1
         AddToolStripMenuItem.Visible = True
 
     End Sub
-    Private Sub ValidatePassword()
-        Dim hasCapital As Boolean = (passwordBox.Text <> passwordBox.Text.ToLower())
-
-        If passwordBox.Text = "" Then
-            MsgBox("Please enter a password", MsgBoxStyle.Critical)
-        ElseIf hasCapital = False Then
-            MsgBox("Password must have at least one capital letter", MsgBoxStyle.Critical)
-        End If
-    End Sub
+  
     Private Sub UpdateToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UpdateToolStripMenuItem.Click
 
 
@@ -316,6 +318,10 @@ Public Class Form1
     End Sub
 
     Private Sub firstnameBox_TextChanged(sender As Object, e As EventArgs) Handles firstnameBox.TextChanged
+
+    End Sub
+
+    Private Sub confirmpassBox_TextChanged(sender As Object, e As EventArgs) Handles confirmpassBox.TextChanged
 
     End Sub
 End Class
