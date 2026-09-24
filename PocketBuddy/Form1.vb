@@ -112,7 +112,7 @@ Public Class Form1
 
     Sub readdata()
         DataGridView1.Rows.Clear()
-        query = "Select * from USER_INFORMATION"
+        query = "Select * from USER_INFORMATION ORDER BY UserID ASC"
         cmd = New SqlClient.SqlCommand(query, sqlconn)
         dr = cmd.ExecuteReader
         While dr.Read

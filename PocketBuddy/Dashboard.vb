@@ -30,9 +30,7 @@
 
     End Sub
 
-    Private Sub nameLBL_Click(sender As Object, e As EventArgs) Handles nameLBL.Click
 
-    End Sub
 
     Private Sub Role_Click(sender As Object, e As EventArgs) Handles Role.Click
 
