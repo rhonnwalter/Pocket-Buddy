@@ -97,7 +97,7 @@ Public Class Form1
         End With
         cmd.ExecuteNonQuery()
         cmd.Dispose()
-
+        AutoNumber()
 
     End Sub
 
@@ -112,12 +112,12 @@ Public Class Form1
     End Sub
 
     Sub readdata()
-        timeLbl.Rows.Clear()
+        usermanagementGrid.Rows.Clear()
         query = "Select * from USER_INFORMATION ORDER BY UserID ASC"
         cmd = New SqlClient.SqlCommand(query, sqlconn)
         dr = cmd.ExecuteReader
         While dr.Read
-            timeLbl.Rows.Add(dr("UserId"), dr("FirstName"), dr("MiddleName"), dr("LastName"), dr("Age"), dr("Role"), dr("Username"), dr("Password"), "EDIT", "DELETE")
+            usermanagementGrid.Rows.Add(dr("UserId"), dr("FirstName"), dr("MiddleName"), dr("LastName"), dr("Age"), dr("Role"), dr("Username"), dr("Password"), "EDIT", "DELETE")
         End While
         cmd.Dispose()
         dr.Close()
@@ -144,25 +144,25 @@ Public Class Form1
     End Sub
 
 
-    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles timeLbl.CellContentClick
+    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles usermanagementGrid.CellContentClick
         If e.ColumnIndex = 8 Then
-            Dim i As Integer = timeLbl.CurrentRow.Index
+            Dim i As Integer = usermanagementGrid.CurrentRow.Index
 
-            useridBox.Text = timeLbl.Item(0, i).Value
-            firstnameBox.Text = timeLbl.Item(1, i).Value
-            middlenameBox.Text = timeLbl.Item(2, i).Value
-            lastnameBox.Text = timeLbl.Item(3, i).Value
-            ageBox.Text = timeLbl.Item(4, i).Value
-            roleComboBox.Text = timeLbl.Item(5, i).Value
-            usernameBox.Text = timeLbl.Item(6, i).Value
+            useridBox.Text = usermanagementGrid.Item(0, i).Value
+            firstnameBox.Text = usermanagementGrid.Item(1, i).Value
+            middlenameBox.Text = usermanagementGrid.Item(2, i).Value
+            lastnameBox.Text = usermanagementGrid.Item(3, i).Value
+            ageBox.Text = usermanagementGrid.Item(4, i).Value
+            roleComboBox.Text = usermanagementGrid.Item(5, i).Value
+            usernameBox.Text = usermanagementGrid.Item(6, i).Value
             UpdateToolStripMenuItem.Visible = True
             AddToolStripMenuItem.Visible = False
 
         ElseIf e.ColumnIndex = 9 Then
             Dim confirm = MsgBox("Do you want to delete this good shi?", MsgBoxStyle.YesNo)
             If confirm = MsgBoxResult.Yes Then
-                Dim i As Integer = timeLbl.CurrentRow.Index
-                deletedata(timeLbl.Item(0, i).Value)
+                Dim i As Integer = usermanagementGrid.CurrentRow.Index
+                deletedata(usermanagementGrid.Item(0, i).Value)
                 readdata()
             End If
         End If
@@ -171,7 +171,7 @@ Public Class Form1
     Private Sub AddToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AddToolStripMenuItem.Click
         Dim existingname As Boolean = False
         Dim existingUsername As Boolean = False
-        'passwordBox.text = J=jason passwordBox.text.toLower = jason
+
         Dim hasCapital As Boolean = (passwordBox.Text <> passwordBox.Text.ToLower())
         Dim hasNumber As Boolean = False
 
@@ -279,6 +279,8 @@ Public Class Form1
             MsgBox("Data UP DIT ")
             readdata()
             clear()
+            AutoNumber()
+            CreateNewAutoNumber()
         End If
 
         UpdateToolStripMenuItem.Visible = False
@@ -343,6 +345,10 @@ Public Class Form1
     End Sub
 
     Private Sub Panel1_Paint(sender As Object, e As PaintEventArgs) Handles Panel1.Paint
+
+    End Sub
+
+    Private Sub Label5_Click(sender As Object, e As EventArgs) Handles Label5.Click
 
     End Sub
 End Class

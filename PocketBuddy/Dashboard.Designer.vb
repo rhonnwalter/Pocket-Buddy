@@ -38,6 +38,7 @@ Partial Class Dashboard
         Me.dateLbl = New System.Windows.Forms.Label()
         Me.date_timelbl = New System.Windows.Forms.Label()
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
+        Me.brandTitle = New System.Windows.Forms.Label()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -47,7 +48,7 @@ Partial Class Dashboard
         Me.Label1.BackColor = System.Drawing.Color.Transparent
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.White
-        Me.Label1.Location = New System.Drawing.Point(6, 22)
+        Me.Label1.Location = New System.Drawing.Point(12, 114)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(72, 23)
         Me.Label1.TabIndex = 0
@@ -56,22 +57,22 @@ Partial Class Dashboard
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.White
-        Me.Label2.Location = New System.Drawing.Point(6, 69)
+        Me.Label2.Location = New System.Drawing.Point(12, 161)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(65, 20)
+        Me.Label2.Size = New System.Drawing.Size(60, 23)
         Me.Label2.TabIndex = 1
         Me.Label2.Text = "Role : "
         '
         'Role
         '
         Me.Role.AutoSize = True
-        Me.Role.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Role.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Role.ForeColor = System.Drawing.Color.White
-        Me.Role.Location = New System.Drawing.Point(85, 69)
+        Me.Role.Location = New System.Drawing.Point(91, 161)
         Me.Role.Name = "Role"
-        Me.Role.Size = New System.Drawing.Size(61, 20)
+        Me.Role.Size = New System.Drawing.Size(64, 23)
         Me.Role.TabIndex = 2
         Me.Role.Text = "Admin"
         '
@@ -80,7 +81,7 @@ Partial Class Dashboard
         Me.nameLBL.AutoSize = True
         Me.nameLBL.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.nameLBL.ForeColor = System.Drawing.Color.White
-        Me.nameLBL.Location = New System.Drawing.Point(85, 22)
+        Me.nameLBL.Location = New System.Drawing.Point(91, 114)
         Me.nameLBL.Name = "nameLBL"
         Me.nameLBL.Size = New System.Drawing.Size(68, 23)
         Me.nameLBL.TabIndex = 3
@@ -90,18 +91,18 @@ Partial Class Dashboard
         '
         Me.Display.BackColor = System.Drawing.SystemColors.ActiveBorder
         Me.Display.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Display.Location = New System.Drawing.Point(240, 0)
+        Me.Display.Location = New System.Drawing.Point(403, 0)
         Me.Display.Name = "Display"
-        Me.Display.Size = New System.Drawing.Size(1684, 1055)
+        Me.Display.Size = New System.Drawing.Size(1521, 1055)
         Me.Display.TabIndex = 4
         '
         'Button3
         '
         Me.Button3.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.Black
-        Me.Button3.Location = New System.Drawing.Point(10, 432)
+        Me.Button3.Location = New System.Drawing.Point(35, 480)
         Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(220, 36)
+        Me.Button3.Size = New System.Drawing.Size(302, 42)
         Me.Button3.TabIndex = 8
         Me.Button3.Text = "Generate Report"
         Me.Button3.UseVisualStyleBackColor = True
@@ -110,9 +111,9 @@ Partial Class Dashboard
         '
         Me.usermanagementBTN.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.usermanagementBTN.ForeColor = System.Drawing.Color.Black
-        Me.usermanagementBTN.Location = New System.Drawing.Point(10, 535)
+        Me.usermanagementBTN.Location = New System.Drawing.Point(35, 583)
         Me.usermanagementBTN.Name = "usermanagementBTN"
-        Me.usermanagementBTN.Size = New System.Drawing.Size(220, 36)
+        Me.usermanagementBTN.Size = New System.Drawing.Size(302, 42)
         Me.usermanagementBTN.TabIndex = 7
         Me.usermanagementBTN.Text = "User Management"
         Me.usermanagementBTN.UseVisualStyleBackColor = True
@@ -121,9 +122,9 @@ Partial Class Dashboard
         '
         Me.Button1.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.Black
-        Me.Button1.Location = New System.Drawing.Point(10, 248)
+        Me.Button1.Location = New System.Drawing.Point(35, 296)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(220, 36)
+        Me.Button1.Size = New System.Drawing.Size(302, 42)
         Me.Button1.TabIndex = 6
         Me.Button1.Text = "Inventory Management"
         Me.Button1.UseVisualStyleBackColor = True
@@ -132,15 +133,16 @@ Partial Class Dashboard
         '
         Me.recordStocksBTN.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.recordStocksBTN.ForeColor = System.Drawing.Color.Black
-        Me.recordStocksBTN.Location = New System.Drawing.Point(10, 344)
+        Me.recordStocksBTN.Location = New System.Drawing.Point(35, 392)
         Me.recordStocksBTN.Name = "recordStocksBTN"
-        Me.recordStocksBTN.Size = New System.Drawing.Size(220, 36)
+        Me.recordStocksBTN.Size = New System.Drawing.Size(302, 42)
         Me.recordStocksBTN.TabIndex = 5
         Me.recordStocksBTN.Text = "Record Stocks"
         Me.recordStocksBTN.UseVisualStyleBackColor = True
         '
         'Panel1
         '
+        Me.Panel1.Controls.Add(Me.brandTitle)
         Me.Panel1.Controls.Add(Me.timeLbl)
         Me.Panel1.Controls.Add(Me.Label11)
         Me.Panel1.Controls.Add(Me.Button3)
@@ -156,7 +158,7 @@ Partial Class Dashboard
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Left
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(240, 1055)
+        Me.Panel1.Size = New System.Drawing.Size(403, 1055)
         Me.Panel1.TabIndex = 5
         '
         'timeLbl
@@ -165,7 +167,7 @@ Partial Class Dashboard
         Me.timeLbl.BackColor = System.Drawing.Color.Transparent
         Me.timeLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.timeLbl.ForeColor = System.Drawing.Color.White
-        Me.timeLbl.Location = New System.Drawing.Point(120, 730)
+        Me.timeLbl.Location = New System.Drawing.Point(91, 1022)
         Me.timeLbl.Name = "timeLbl"
         Me.timeLbl.Size = New System.Drawing.Size(47, 23)
         Me.timeLbl.TabIndex = 28
@@ -177,7 +179,7 @@ Partial Class Dashboard
         Me.Label11.BackColor = System.Drawing.Color.Transparent
         Me.Label11.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label11.ForeColor = System.Drawing.Color.White
-        Me.Label11.Location = New System.Drawing.Point(37, 694)
+        Me.Label11.Location = New System.Drawing.Point(8, 986)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(58, 23)
         Me.Label11.TabIndex = 27
@@ -189,7 +191,7 @@ Partial Class Dashboard
         Me.dateLbl.BackColor = System.Drawing.Color.Transparent
         Me.dateLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.dateLbl.ForeColor = System.Drawing.Color.White
-        Me.dateLbl.Location = New System.Drawing.Point(120, 694)
+        Me.dateLbl.Location = New System.Drawing.Point(91, 986)
         Me.dateLbl.Name = "dateLbl"
         Me.dateLbl.Size = New System.Drawing.Size(82, 23)
         Me.dateLbl.TabIndex = 26
@@ -201,7 +203,7 @@ Partial Class Dashboard
         Me.date_timelbl.BackColor = System.Drawing.Color.Transparent
         Me.date_timelbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.date_timelbl.ForeColor = System.Drawing.Color.White
-        Me.date_timelbl.Location = New System.Drawing.Point(37, 730)
+        Me.date_timelbl.Location = New System.Drawing.Point(8, 1022)
         Me.date_timelbl.Name = "date_timelbl"
         Me.date_timelbl.Size = New System.Drawing.Size(65, 23)
         Me.date_timelbl.TabIndex = 25
@@ -209,6 +211,17 @@ Partial Class Dashboard
         '
         'Timer1
         '
+        '
+        'brandTitle
+        '
+        Me.brandTitle.AutoSize = True
+        Me.brandTitle.Font = New System.Drawing.Font("Segoe UI", 31.0!, System.Drawing.FontStyle.Bold)
+        Me.brandTitle.ForeColor = System.Drawing.Color.White
+        Me.brandTitle.Location = New System.Drawing.Point(3, 0)
+        Me.brandTitle.Name = "brandTitle"
+        Me.brandTitle.Size = New System.Drawing.Size(349, 70)
+        Me.brandTitle.TabIndex = 29
+        Me.brandTitle.Text = "PocketBuddy"
         '
         'Dashboard
         '
@@ -242,4 +255,5 @@ Partial Class Dashboard
     Friend WithEvents dateLbl As Label
     Friend WithEvents date_timelbl As Label
     Friend WithEvents Timer1 As Timer
+    Friend WithEvents brandTitle As Label
 End Class

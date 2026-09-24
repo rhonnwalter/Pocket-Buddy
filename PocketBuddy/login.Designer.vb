@@ -1,8 +1,8 @@
-<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class login
     Inherits System.Windows.Forms.Form
 
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then components.Dispose()
@@ -13,7 +13,7 @@ Partial Class login
 
     Private components As System.ComponentModel.IContainer
 
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(login))
@@ -35,12 +35,10 @@ Partial Class login
         Me.passwordBox = New System.Windows.Forms.TextBox()
         Me.showpasschckbox = New System.Windows.Forms.CheckBox()
         Me.loginBTN = New System.Windows.Forms.Button()
-        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         Me.brandPanel.SuspendLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.loginPanel.SuspendLayout()
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Timer1
@@ -117,7 +115,6 @@ Partial Class login
         'loginPanel
         '
         Me.loginPanel.BackColor = System.Drawing.Color.FromArgb(CType(CType(248, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(249, Byte), Integer))
-        Me.loginPanel.Controls.Add(Me.PictureBox3)
         Me.loginPanel.Controls.Add(Me.PictureBox1)
         Me.loginPanel.Controls.Add(Me.formTitle)
         Me.loginPanel.Controls.Add(Me.formSubtitle)
@@ -130,7 +127,6 @@ Partial Class login
         Me.loginPanel.Controls.Add(Me.showpasschckbox)
         Me.loginPanel.Controls.Add(Me.loginBTN)
         Me.loginPanel.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.loginPanel.Enabled = False
         Me.loginPanel.Location = New System.Drawing.Point(420, 0)
         Me.loginPanel.Name = "loginPanel"
         Me.loginPanel.Size = New System.Drawing.Size(801, 674)
@@ -252,17 +248,6 @@ Partial Class login
         Me.loginBTN.Text = "Sign in"
         Me.loginBTN.UseVisualStyleBackColor = False
         '
-        'PictureBox3
-        '
-        Me.PictureBox3.BackColor = System.Drawing.Color.Transparent
-        Me.PictureBox3.Image = CType(resources.GetObject("PictureBox3.Image"), System.Drawing.Image)
-        Me.PictureBox3.Location = New System.Drawing.Point(536, 12)
-        Me.PictureBox3.Name = "PictureBox3"
-        Me.PictureBox3.Size = New System.Drawing.Size(119, 111)
-        Me.PictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
-        Me.PictureBox3.TabIndex = 7
-        Me.PictureBox3.TabStop = False
-        '
         'login
         '
         Me.AcceptButton = Me.loginBTN
@@ -272,7 +257,6 @@ Partial Class login
         Me.ClientSize = New System.Drawing.Size(1221, 674)
         Me.Controls.Add(Me.loginPanel)
         Me.Controls.Add(Me.brandPanel)
-        Me.Enabled = False
         Me.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
         Me.MaximizeBox = False
@@ -285,7 +269,6 @@ Partial Class login
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.loginPanel.ResumeLayout(False)
         Me.loginPanel.PerformLayout()
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -308,5 +291,4 @@ Partial Class login
     Friend WithEvents formTitle As Label
     Friend WithEvents formSubtitle As Label
     Friend WithEvents PictureBox2 As PictureBox
-    Friend WithEvents PictureBox3 As PictureBox
 End Class
