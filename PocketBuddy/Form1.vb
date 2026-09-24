@@ -126,21 +126,22 @@ Public Class Form1
     Sub Roles()
         roleComboBox.Items.Clear()
         With roleComboBox.Items
-            .Add("Librarian")
             .Add("Staff")
             .Add("Admin")
-            .Add("KUYAKOY GODS")
         End With
     End Sub
 
     Sub clear()
         firstnameBox.Clear()
+        middlenameBox.Clear()
+        lastnameBox.Clear()
         ageBox.Clear()
+        roleComboBox.Text = ""
+        usernameBox.Clear()
+        passwordBox.Clear()
+        confirmpassBox.Clear()
     End Sub
 
-    Sub checkCapital()
-
-    End Sub
 
     Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellContentClick
         If e.ColumnIndex = 8 Then
@@ -209,18 +210,27 @@ Public Class Form1
             MsgBox("age cannot be Blank", MsgBoxStyle.Critical)
         ElseIf roleComboBox.Text = "" Then
             MsgBox("Role cannot be Blank", MsgBoxStyle.Critical)
+        ElseIf usernameBox.Text = "" Then
+            MsgBox("Please enter a username", MsgBoxStyle.Critical)
         ElseIf usernameBox.Text.Length < 6 Then
             MsgBox("Username should be atleast 6 Characters", MsgBoxStyle.Critical)
+
+        ElseIf passwordBox.Text = "" Then
+            MsgBox("Please enter a password", MsgBoxStyle.Critical)
         ElseIf passwordBox.Text.Length < 6 Then
             MsgBox("Password should be at least 6 Characters", MsgBoxStyle.Critical)
         ElseIf hasCapital = False Then
             MsgBox("Password must have at least one capital letter", MsgBoxStyle.Critical)
         ElseIf hasNumber = False Then
             MsgBox("Password must have at least one number", MsgBoxStyle.Critical)
-        ElseIf passwordBox.Text = "" Then
-            MsgBox("Please enter a password", MsgBoxStyle.Critical)
+
+
+        ElseIf confirmpassBox.Text = "" Then
+            MsgBox("Please enter a confirm password", MsgBoxStyle.Critical)
         ElseIf confirmpassBox.Text <> passwordBox.Text Then
             MsgBox("Password Does not Match", MsgBoxStyle.Critical)
+
+
 
         Else
             adddata()
@@ -269,8 +279,8 @@ Public Class Form1
             clear()
         End If
 
-        UpdateToolStripMenuItem.Visible = True
-        AddToolStripMenuItem.Visible = False
+        UpdateToolStripMenuItem.Visible = False
+        AddToolStripMenuItem.Visible = True
     End Sub
 
     Private Sub ClearToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ClearToolStripMenuItem.Click

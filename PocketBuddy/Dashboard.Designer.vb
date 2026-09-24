@@ -27,78 +27,142 @@ Partial Class Dashboard
         Me.Role = New System.Windows.Forms.Label()
         Me.nameLBL = New System.Windows.Forms.Label()
         Me.Display = New System.Windows.Forms.Panel()
+        Me.Button3 = New System.Windows.Forms.Button()
         Me.usermanagementBTN = New System.Windows.Forms.Button()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.recordStocksBTN = New System.Windows.Forms.Button()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(21, 9)
+        Me.Label1.BackColor = System.Drawing.Color.Transparent
+        Me.Label1.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.White
+        Me.Label1.Location = New System.Drawing.Point(6, 22)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(50, 16)
+        Me.Label1.Size = New System.Drawing.Size(72, 23)
         Me.Label1.TabIndex = 0
-        Me.Label1.Text = "Name: "
+        Me.Label1.Text = "Name : "
         '
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(21, 52)
+        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.White
+        Me.Label2.Location = New System.Drawing.Point(6, 69)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(42, 16)
+        Me.Label2.Size = New System.Drawing.Size(65, 20)
         Me.Label2.TabIndex = 1
-        Me.Label2.Text = "Role: "
+        Me.Label2.Text = "Role : "
         '
         'Role
         '
         Me.Role.AutoSize = True
-        Me.Role.Location = New System.Drawing.Point(100, 52)
+        Me.Role.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Role.ForeColor = System.Drawing.Color.White
+        Me.Role.Location = New System.Drawing.Point(85, 69)
         Me.Role.Name = "Role"
-        Me.Role.Size = New System.Drawing.Size(45, 16)
+        Me.Role.Size = New System.Drawing.Size(61, 20)
         Me.Role.TabIndex = 2
         Me.Role.Text = "Admin"
         '
         'nameLBL
         '
         Me.nameLBL.AutoSize = True
-        Me.nameLBL.Location = New System.Drawing.Point(100, 9)
+        Me.nameLBL.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.nameLBL.ForeColor = System.Drawing.Color.White
+        Me.nameLBL.Location = New System.Drawing.Point(85, 22)
         Me.nameLBL.Name = "nameLBL"
-        Me.nameLBL.Size = New System.Drawing.Size(53, 16)
+        Me.nameLBL.Size = New System.Drawing.Size(68, 23)
         Me.nameLBL.TabIndex = 3
         Me.nameLBL.Text = "Charles"
         '
         'Display
         '
-        Me.Display.BackColor = System.Drawing.SystemColors.AppWorkspace
-        Me.Display.Dock = System.Windows.Forms.DockStyle.Right
-        Me.Display.Location = New System.Drawing.Point(424, 0)
+        Me.Display.BackColor = System.Drawing.SystemColors.ActiveBorder
+        Me.Display.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Display.Location = New System.Drawing.Point(240, 0)
         Me.Display.Name = "Display"
-        Me.Display.Size = New System.Drawing.Size(1500, 1055)
+        Me.Display.Size = New System.Drawing.Size(1684, 1055)
         Me.Display.TabIndex = 4
+        '
+        'Button3
+        '
+        Me.Button3.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button3.ForeColor = System.Drawing.Color.Black
+        Me.Button3.Location = New System.Drawing.Point(10, 432)
+        Me.Button3.Name = "Button3"
+        Me.Button3.Size = New System.Drawing.Size(220, 36)
+        Me.Button3.TabIndex = 8
+        Me.Button3.Text = "Generate Report"
+        Me.Button3.UseVisualStyleBackColor = True
         '
         'usermanagementBTN
         '
-        Me.usermanagementBTN.Location = New System.Drawing.Point(36, 143)
+        Me.usermanagementBTN.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.usermanagementBTN.ForeColor = System.Drawing.Color.Black
+        Me.usermanagementBTN.Location = New System.Drawing.Point(10, 535)
         Me.usermanagementBTN.Name = "usermanagementBTN"
-        Me.usermanagementBTN.Size = New System.Drawing.Size(271, 119)
-        Me.usermanagementBTN.TabIndex = 5
+        Me.usermanagementBTN.Size = New System.Drawing.Size(220, 36)
+        Me.usermanagementBTN.TabIndex = 7
         Me.usermanagementBTN.Text = "User Management"
         Me.usermanagementBTN.UseVisualStyleBackColor = True
+        '
+        'Button1
+        '
+        Me.Button1.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button1.ForeColor = System.Drawing.Color.Black
+        Me.Button1.Location = New System.Drawing.Point(10, 248)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(220, 36)
+        Me.Button1.TabIndex = 6
+        Me.Button1.Text = "Inventory Management"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
+        'recordStocksBTN
+        '
+        Me.recordStocksBTN.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.recordStocksBTN.ForeColor = System.Drawing.Color.Black
+        Me.recordStocksBTN.Location = New System.Drawing.Point(10, 344)
+        Me.recordStocksBTN.Name = "recordStocksBTN"
+        Me.recordStocksBTN.Size = New System.Drawing.Size(220, 36)
+        Me.recordStocksBTN.TabIndex = 5
+        Me.recordStocksBTN.Text = "Record Stocks"
+        Me.recordStocksBTN.UseVisualStyleBackColor = True
+        '
+        'Panel1
+        '
+        Me.Panel1.Controls.Add(Me.Button3)
+        Me.Panel1.Controls.Add(Me.recordStocksBTN)
+        Me.Panel1.Controls.Add(Me.usermanagementBTN)
+        Me.Panel1.Controls.Add(Me.nameLBL)
+        Me.Panel1.Controls.Add(Me.Label1)
+        Me.Panel1.Controls.Add(Me.Role)
+        Me.Panel1.Controls.Add(Me.Button1)
+        Me.Panel1.Controls.Add(Me.Label2)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Left
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(240, 1055)
+        Me.Panel1.TabIndex = 5
         '
         'Dashboard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(20, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(55, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(1924, 1055)
-        Me.Controls.Add(Me.usermanagementBTN)
         Me.Controls.Add(Me.Display)
-        Me.Controls.Add(Me.nameLBL)
-        Me.Controls.Add(Me.Role)
-        Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.Label1)
+        Me.Controls.Add(Me.Panel1)
+        Me.ForeColor = System.Drawing.Color.FromArgb(CType(CType(20, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(55, Byte), Integer))
         Me.Name = "Dashboard"
         Me.Text = "Dashboard"
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel1.PerformLayout()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
 
@@ -107,5 +171,9 @@ Partial Class Dashboard
     Friend WithEvents Role As Label
     Friend WithEvents nameLBL As Label
     Friend WithEvents Display As Panel
+    Friend WithEvents recordStocksBTN As Button
+    Friend WithEvents Button1 As Button
     Friend WithEvents usermanagementBTN As Button
+    Friend WithEvents Button3 As Button
+    Friend WithEvents Panel1 As Panel
 End Class

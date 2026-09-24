@@ -55,23 +55,29 @@ Partial Class Form1
         Me.Label8 = New System.Windows.Forms.Label()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.confirmpassBox = New System.Windows.Forms.TextBox()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Panel2 = New System.Windows.Forms.Panel()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.MenuStrip1.SuspendLayout()
+        Me.Panel1.SuspendLayout()
+        Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
         '
         'DataGridView1
         '
         Me.DataGridView1.AllowUserToAddRows = False
         Me.DataGridView1.AllowUserToDeleteRows = False
+        Me.DataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.DataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column1, Me.Column2, Me.Column3, Me.Column4, Me.Column5, Me.Column6, Me.Column7, Me.Column8, Me.Column9, Me.Delete})
-        Me.DataGridView1.Location = New System.Drawing.Point(265, 68)
+        Me.DataGridView1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.DataGridView1.Location = New System.Drawing.Point(0, 0)
         Me.DataGridView1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.DataGridView1.Name = "DataGridView1"
         Me.DataGridView1.ReadOnly = True
         Me.DataGridView1.RowHeadersWidth = 51
         Me.DataGridView1.RowTemplate.Height = 24
-        Me.DataGridView1.Size = New System.Drawing.Size(1728, 814)
+        Me.DataGridView1.Size = New System.Drawing.Size(1493, 980)
         Me.DataGridView1.TabIndex = 0
         '
         'Column1
@@ -80,7 +86,6 @@ Partial Class Form1
         Me.Column1.MinimumWidth = 6
         Me.Column1.Name = "Column1"
         Me.Column1.ReadOnly = True
-        Me.Column1.Width = 125
         '
         'Column2
         '
@@ -88,7 +93,6 @@ Partial Class Form1
         Me.Column2.MinimumWidth = 6
         Me.Column2.Name = "Column2"
         Me.Column2.ReadOnly = True
-        Me.Column2.Width = 125
         '
         'Column3
         '
@@ -96,7 +100,6 @@ Partial Class Form1
         Me.Column3.MinimumWidth = 6
         Me.Column3.Name = "Column3"
         Me.Column3.ReadOnly = True
-        Me.Column3.Width = 125
         '
         'Column4
         '
@@ -104,7 +107,6 @@ Partial Class Form1
         Me.Column4.MinimumWidth = 6
         Me.Column4.Name = "Column4"
         Me.Column4.ReadOnly = True
-        Me.Column4.Width = 125
         '
         'Column5
         '
@@ -112,7 +114,6 @@ Partial Class Form1
         Me.Column5.MinimumWidth = 6
         Me.Column5.Name = "Column5"
         Me.Column5.ReadOnly = True
-        Me.Column5.Width = 125
         '
         'Column6
         '
@@ -120,7 +121,6 @@ Partial Class Form1
         Me.Column6.MinimumWidth = 6
         Me.Column6.Name = "Column6"
         Me.Column6.ReadOnly = True
-        Me.Column6.Width = 125
         '
         'Column7
         '
@@ -128,7 +128,6 @@ Partial Class Form1
         Me.Column7.MinimumWidth = 6
         Me.Column7.Name = "Column7"
         Me.Column7.ReadOnly = True
-        Me.Column7.Width = 125
         '
         'Column8
         '
@@ -136,7 +135,6 @@ Partial Class Form1
         Me.Column8.MinimumWidth = 6
         Me.Column8.Name = "Column8"
         Me.Column8.ReadOnly = True
-        Me.Column8.Width = 125
         '
         'Column9
         '
@@ -146,7 +144,6 @@ Partial Class Form1
         Me.Column9.ReadOnly = True
         Me.Column9.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
         Me.Column9.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
-        Me.Column9.Width = 125
         '
         'Delete
         '
@@ -156,7 +153,6 @@ Partial Class Form1
         Me.Delete.ReadOnly = True
         Me.Delete.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
         Me.Delete.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
-        Me.Delete.Width = 125
         '
         'MenuStrip1
         '
@@ -165,7 +161,7 @@ Partial Class Form1
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
         Me.MenuStrip1.Padding = New System.Windows.Forms.Padding(5, 2, 0, 2)
-        Me.MenuStrip1.Size = New System.Drawing.Size(1924, 28)
+        Me.MenuStrip1.Size = New System.Drawing.Size(1773, 28)
         Me.MenuStrip1.TabIndex = 1
         Me.MenuStrip1.Text = "MenuStrip1"
         '
@@ -189,16 +185,17 @@ Partial Class Form1
         '
         'useridBox
         '
-        Me.useridBox.Location = New System.Drawing.Point(32, 116)
+        Me.useridBox.Location = New System.Drawing.Point(25, 91)
         Me.useridBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.useridBox.Name = "useridBox"
+        Me.useridBox.ReadOnly = True
         Me.useridBox.Size = New System.Drawing.Size(184, 22)
         Me.useridBox.TabIndex = 2
         '
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(29, 97)
+        Me.Label1.Location = New System.Drawing.Point(22, 72)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(52, 16)
         Me.Label1.TabIndex = 3
@@ -206,7 +203,7 @@ Partial Class Form1
         '
         'firstnameBox
         '
-        Me.firstnameBox.Location = New System.Drawing.Point(32, 185)
+        Me.firstnameBox.Location = New System.Drawing.Point(25, 160)
         Me.firstnameBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.firstnameBox.Name = "firstnameBox"
         Me.firstnameBox.Size = New System.Drawing.Size(184, 22)
@@ -215,7 +212,7 @@ Partial Class Form1
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(29, 166)
+        Me.Label2.Location = New System.Drawing.Point(22, 141)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(72, 16)
         Me.Label2.TabIndex = 5
@@ -223,7 +220,7 @@ Partial Class Form1
         '
         'middlenameBox
         '
-        Me.middlenameBox.Location = New System.Drawing.Point(32, 251)
+        Me.middlenameBox.Location = New System.Drawing.Point(25, 226)
         Me.middlenameBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.middlenameBox.Name = "middlenameBox"
         Me.middlenameBox.Size = New System.Drawing.Size(184, 22)
@@ -231,7 +228,7 @@ Partial Class Form1
         '
         'lastnameBox
         '
-        Me.lastnameBox.Location = New System.Drawing.Point(32, 321)
+        Me.lastnameBox.Location = New System.Drawing.Point(25, 296)
         Me.lastnameBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.lastnameBox.Name = "lastnameBox"
         Me.lastnameBox.Size = New System.Drawing.Size(184, 22)
@@ -239,7 +236,7 @@ Partial Class Form1
         '
         'ageBox
         '
-        Me.ageBox.Location = New System.Drawing.Point(32, 383)
+        Me.ageBox.Location = New System.Drawing.Point(25, 358)
         Me.ageBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.ageBox.Name = "ageBox"
         Me.ageBox.Size = New System.Drawing.Size(184, 22)
@@ -247,7 +244,7 @@ Partial Class Form1
         '
         'usernameBox
         '
-        Me.usernameBox.Location = New System.Drawing.Point(32, 521)
+        Me.usernameBox.Location = New System.Drawing.Point(25, 496)
         Me.usernameBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.usernameBox.Name = "usernameBox"
         Me.usernameBox.Size = New System.Drawing.Size(184, 22)
@@ -255,7 +252,7 @@ Partial Class Form1
         '
         'passwordBox
         '
-        Me.passwordBox.Location = New System.Drawing.Point(32, 578)
+        Me.passwordBox.Location = New System.Drawing.Point(25, 553)
         Me.passwordBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.passwordBox.Name = "passwordBox"
         Me.passwordBox.Size = New System.Drawing.Size(184, 22)
@@ -264,7 +261,7 @@ Partial Class Form1
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(29, 231)
+        Me.Label3.Location = New System.Drawing.Point(22, 206)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(88, 16)
         Me.Label3.TabIndex = 12
@@ -273,7 +270,7 @@ Partial Class Form1
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(29, 302)
+        Me.Label4.Location = New System.Drawing.Point(22, 277)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(72, 16)
         Me.Label4.TabIndex = 13
@@ -282,7 +279,7 @@ Partial Class Form1
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Location = New System.Drawing.Point(29, 364)
+        Me.Label5.Location = New System.Drawing.Point(22, 339)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(32, 16)
         Me.Label5.TabIndex = 14
@@ -291,7 +288,7 @@ Partial Class Form1
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Location = New System.Drawing.Point(29, 423)
+        Me.Label6.Location = New System.Drawing.Point(22, 398)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(36, 16)
         Me.Label6.TabIndex = 15
@@ -300,7 +297,7 @@ Partial Class Form1
         'Label7
         '
         Me.Label7.AutoSize = True
-        Me.Label7.Location = New System.Drawing.Point(29, 502)
+        Me.Label7.Location = New System.Drawing.Point(22, 477)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(70, 16)
         Me.Label7.TabIndex = 16
@@ -310,7 +307,7 @@ Partial Class Form1
         '
         Me.roleComboBox.FormattingEnabled = True
         Me.roleComboBox.Items.AddRange(New Object() {"Admin", "Staff"})
-        Me.roleComboBox.Location = New System.Drawing.Point(32, 453)
+        Me.roleComboBox.Location = New System.Drawing.Point(25, 428)
         Me.roleComboBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.roleComboBox.Name = "roleComboBox"
         Me.roleComboBox.Size = New System.Drawing.Size(184, 24)
@@ -319,7 +316,7 @@ Partial Class Form1
         'Label8
         '
         Me.Label8.AutoSize = True
-        Me.Label8.Location = New System.Drawing.Point(29, 559)
+        Me.Label8.Location = New System.Drawing.Point(22, 534)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(67, 16)
         Me.Label8.TabIndex = 17
@@ -328,7 +325,7 @@ Partial Class Form1
         'Label9
         '
         Me.Label9.AutoSize = True
-        Me.Label9.Location = New System.Drawing.Point(29, 609)
+        Me.Label9.Location = New System.Drawing.Point(22, 584)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(115, 16)
         Me.Label9.TabIndex = 20
@@ -336,38 +333,58 @@ Partial Class Form1
         '
         'confirmpassBox
         '
-        Me.confirmpassBox.Location = New System.Drawing.Point(32, 628)
+        Me.confirmpassBox.Location = New System.Drawing.Point(25, 603)
         Me.confirmpassBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.confirmpassBox.Name = "confirmpassBox"
         Me.confirmpassBox.Size = New System.Drawing.Size(184, 22)
         Me.confirmpassBox.TabIndex = 19
+        '
+        'Panel1
+        '
+        Me.Panel1.BackColor = System.Drawing.Color.DarkSalmon
+        Me.Panel1.Controls.Add(Me.roleComboBox)
+        Me.Panel1.Controls.Add(Me.Label9)
+        Me.Panel1.Controls.Add(Me.useridBox)
+        Me.Panel1.Controls.Add(Me.confirmpassBox)
+        Me.Panel1.Controls.Add(Me.Label1)
+        Me.Panel1.Controls.Add(Me.firstnameBox)
+        Me.Panel1.Controls.Add(Me.Label8)
+        Me.Panel1.Controls.Add(Me.Label2)
+        Me.Panel1.Controls.Add(Me.Label7)
+        Me.Panel1.Controls.Add(Me.middlenameBox)
+        Me.Panel1.Controls.Add(Me.Label6)
+        Me.Panel1.Controls.Add(Me.lastnameBox)
+        Me.Panel1.Controls.Add(Me.Label5)
+        Me.Panel1.Controls.Add(Me.ageBox)
+        Me.Panel1.Controls.Add(Me.Label4)
+        Me.Panel1.Controls.Add(Me.usernameBox)
+        Me.Panel1.Controls.Add(Me.Label3)
+        Me.Panel1.Controls.Add(Me.passwordBox)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Left
+        Me.Panel1.Location = New System.Drawing.Point(0, 28)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(280, 980)
+        Me.Panel1.TabIndex = 21
+        '
+        'Panel2
+        '
+        Me.Panel2.BackColor = System.Drawing.Color.RosyBrown
+        Me.Panel2.Controls.Add(Me.DataGridView1)
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Panel2.Location = New System.Drawing.Point(280, 28)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(1493, 980)
+        Me.Panel2.TabIndex = 22
         '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.DimGray
-        Me.ClientSize = New System.Drawing.Size(1924, 906)
+        Me.ClientSize = New System.Drawing.Size(1773, 1008)
         Me.ControlBox = False
-        Me.Controls.Add(Me.Label9)
-        Me.Controls.Add(Me.confirmpassBox)
-        Me.Controls.Add(Me.roleComboBox)
-        Me.Controls.Add(Me.Label8)
-        Me.Controls.Add(Me.Label7)
-        Me.Controls.Add(Me.Label6)
-        Me.Controls.Add(Me.Label5)
-        Me.Controls.Add(Me.Label4)
-        Me.Controls.Add(Me.Label3)
-        Me.Controls.Add(Me.passwordBox)
-        Me.Controls.Add(Me.usernameBox)
-        Me.Controls.Add(Me.ageBox)
-        Me.Controls.Add(Me.lastnameBox)
-        Me.Controls.Add(Me.middlenameBox)
-        Me.Controls.Add(Me.Label2)
-        Me.Controls.Add(Me.firstnameBox)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.useridBox)
-        Me.Controls.Add(Me.DataGridView1)
+        Me.Controls.Add(Me.Panel2)
+        Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.MenuStrip1)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
         Me.ImeMode = System.Windows.Forms.ImeMode.[On]
@@ -378,6 +395,9 @@ Partial Class Form1
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.MenuStrip1.ResumeLayout(False)
         Me.MenuStrip1.PerformLayout()
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel1.PerformLayout()
+        Me.Panel2.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -416,4 +436,6 @@ Partial Class Form1
     Friend WithEvents Column9 As DataGridViewButtonColumn
     Friend WithEvents Delete As DataGridViewButtonColumn
     Friend WithEvents confirmpassBox As TextBox
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Panel2 As Panel
 End Class
