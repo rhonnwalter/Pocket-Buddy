@@ -35,10 +35,12 @@ Partial Class login
         Me.passwordBox = New System.Windows.Forms.TextBox()
         Me.showpasschckbox = New System.Windows.Forms.CheckBox()
         Me.loginBTN = New System.Windows.Forms.Button()
+        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         Me.brandPanel.SuspendLayout()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.loginPanel.SuspendLayout()
+        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Timer1
@@ -115,6 +117,7 @@ Partial Class login
         'loginPanel
         '
         Me.loginPanel.BackColor = System.Drawing.Color.FromArgb(CType(CType(248, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(249, Byte), Integer))
+        Me.loginPanel.Controls.Add(Me.PictureBox3)
         Me.loginPanel.Controls.Add(Me.PictureBox1)
         Me.loginPanel.Controls.Add(Me.formTitle)
         Me.loginPanel.Controls.Add(Me.formSubtitle)
@@ -248,6 +251,17 @@ Partial Class login
         Me.loginBTN.Text = "Sign in"
         Me.loginBTN.UseVisualStyleBackColor = False
         '
+        'PictureBox3
+        '
+        Me.PictureBox3.BackColor = System.Drawing.Color.Transparent
+        Me.PictureBox3.Image = CType(resources.GetObject("PictureBox3.Image"), System.Drawing.Image)
+        Me.PictureBox3.Location = New System.Drawing.Point(523, 23)
+        Me.PictureBox3.Name = "PictureBox3"
+        Me.PictureBox3.Size = New System.Drawing.Size(146, 144)
+        Me.PictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
+        Me.PictureBox3.TabIndex = 7
+        Me.PictureBox3.TabStop = False
+        '
         'login
         '
         Me.AcceptButton = Me.loginBTN
@@ -269,6 +283,7 @@ Partial Class login
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.loginPanel.ResumeLayout(False)
         Me.loginPanel.PerformLayout()
+        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -291,4 +306,5 @@ Partial Class login
     Friend WithEvents formTitle As Label
     Friend WithEvents formSubtitle As Label
     Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents PictureBox3 As PictureBox
 End Class
