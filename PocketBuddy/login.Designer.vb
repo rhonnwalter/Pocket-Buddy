@@ -130,6 +130,7 @@ Partial Class login
         Me.loginPanel.Controls.Add(Me.showpasschckbox)
         Me.loginPanel.Controls.Add(Me.loginBTN)
         Me.loginPanel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.loginPanel.Enabled = False
         Me.loginPanel.Location = New System.Drawing.Point(420, 0)
         Me.loginPanel.Name = "loginPanel"
         Me.loginPanel.Size = New System.Drawing.Size(801, 674)
@@ -271,6 +272,7 @@ Partial Class login
         Me.ClientSize = New System.Drawing.Size(1221, 674)
         Me.Controls.Add(Me.loginPanel)
         Me.Controls.Add(Me.brandPanel)
+        Me.Enabled = False
         Me.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
         Me.MaximizeBox = False

@@ -8,6 +8,7 @@ Public Class Form1
         UpdateToolStripMenuItem.Visible = False
         AddToolStripMenuItem.Visible = True
 
+
         connect()
         readdata()
         Roles()
@@ -111,12 +112,12 @@ Public Class Form1
     End Sub
 
     Sub readdata()
-        DataGridView1.Rows.Clear()
+        timeLbl.Rows.Clear()
         query = "Select * from USER_INFORMATION ORDER BY UserID ASC"
         cmd = New SqlClient.SqlCommand(query, sqlconn)
         dr = cmd.ExecuteReader
         While dr.Read
-            DataGridView1.Rows.Add(dr("UserId"), dr("FirstName"), dr("MiddleName"), dr("LastName"), dr("Age"), dr("Role"), dr("Username"), dr("Password"), "EDIT", "DELETE")
+            timeLbl.Rows.Add(dr("UserId"), dr("FirstName"), dr("MiddleName"), dr("LastName"), dr("Age"), dr("Role"), dr("Username"), dr("Password"), "EDIT", "DELETE")
         End While
         cmd.Dispose()
         dr.Close()
@@ -143,25 +144,25 @@ Public Class Form1
     End Sub
 
 
-    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellContentClick
+    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles timeLbl.CellContentClick
         If e.ColumnIndex = 8 Then
-            Dim i As Integer = DataGridView1.CurrentRow.Index
+            Dim i As Integer = timeLbl.CurrentRow.Index
 
-            useridBox.Text = DataGridView1.Item(0, i).Value
-            firstnameBox.Text = DataGridView1.Item(1, i).Value
-            middlenameBox.Text = DataGridView1.Item(2, i).Value
-            lastnameBox.Text = DataGridView1.Item(3, i).Value
-            ageBox.Text = DataGridView1.Item(4, i).Value
-            roleComboBox.Text = DataGridView1.Item(5, i).Value
-            usernameBox.Text = DataGridView1.Item(6, i).Value
+            useridBox.Text = timeLbl.Item(0, i).Value
+            firstnameBox.Text = timeLbl.Item(1, i).Value
+            middlenameBox.Text = timeLbl.Item(2, i).Value
+            lastnameBox.Text = timeLbl.Item(3, i).Value
+            ageBox.Text = timeLbl.Item(4, i).Value
+            roleComboBox.Text = timeLbl.Item(5, i).Value
+            usernameBox.Text = timeLbl.Item(6, i).Value
             UpdateToolStripMenuItem.Visible = True
             AddToolStripMenuItem.Visible = False
 
         ElseIf e.ColumnIndex = 9 Then
             Dim confirm = MsgBox("Do you want to delete this good shi?", MsgBoxStyle.YesNo)
             If confirm = MsgBoxResult.Yes Then
-                Dim i As Integer = DataGridView1.CurrentRow.Index
-                deletedata(DataGridView1.Item(0, i).Value)
+                Dim i As Integer = timeLbl.CurrentRow.Index
+                deletedata(timeLbl.Item(0, i).Value)
                 readdata()
             End If
         End If
@@ -170,6 +171,7 @@ Public Class Form1
     Private Sub AddToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AddToolStripMenuItem.Click
         Dim existingname As Boolean = False
         Dim existingUsername As Boolean = False
+        'passwordBox.text = J=jason passwordBox.text.toLower = jason
         Dim hasCapital As Boolean = (passwordBox.Text <> passwordBox.Text.ToLower())
         Dim hasNumber As Boolean = False
 
@@ -332,6 +334,15 @@ Public Class Form1
     End Sub
 
     Private Sub confirmpassBox_TextChanged(sender As Object, e As EventArgs) Handles confirmpassBox.TextChanged
+
+    End Sub
+
+
+    Private Sub date_timelbl_Click(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub Panel1_Paint(sender As Object, e As PaintEventArgs) Handles Panel1.Paint
 
     End Sub
 End Class

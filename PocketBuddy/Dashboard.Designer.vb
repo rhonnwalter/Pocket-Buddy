@@ -22,6 +22,7 @@ Partial Class Dashboard
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Role = New System.Windows.Forms.Label()
@@ -32,6 +33,11 @@ Partial Class Dashboard
         Me.Button1 = New System.Windows.Forms.Button()
         Me.recordStocksBTN = New System.Windows.Forms.Button()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.timeLbl = New System.Windows.Forms.Label()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.dateLbl = New System.Windows.Forms.Label()
+        Me.date_timelbl = New System.Windows.Forms.Label()
+        Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -135,8 +141,12 @@ Partial Class Dashboard
         '
         'Panel1
         '
+        Me.Panel1.Controls.Add(Me.timeLbl)
+        Me.Panel1.Controls.Add(Me.Label11)
         Me.Panel1.Controls.Add(Me.Button3)
+        Me.Panel1.Controls.Add(Me.dateLbl)
         Me.Panel1.Controls.Add(Me.recordStocksBTN)
+        Me.Panel1.Controls.Add(Me.date_timelbl)
         Me.Panel1.Controls.Add(Me.usermanagementBTN)
         Me.Panel1.Controls.Add(Me.nameLBL)
         Me.Panel1.Controls.Add(Me.Label1)
@@ -148,6 +158,57 @@ Partial Class Dashboard
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(240, 1055)
         Me.Panel1.TabIndex = 5
+        '
+        'timeLbl
+        '
+        Me.timeLbl.AutoSize = True
+        Me.timeLbl.BackColor = System.Drawing.Color.Transparent
+        Me.timeLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.timeLbl.ForeColor = System.Drawing.Color.White
+        Me.timeLbl.Location = New System.Drawing.Point(120, 730)
+        Me.timeLbl.Name = "timeLbl"
+        Me.timeLbl.Size = New System.Drawing.Size(47, 23)
+        Me.timeLbl.TabIndex = 28
+        Me.timeLbl.Text = "1pm"
+        '
+        'Label11
+        '
+        Me.Label11.AutoSize = True
+        Me.Label11.BackColor = System.Drawing.Color.Transparent
+        Me.Label11.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.ForeColor = System.Drawing.Color.White
+        Me.Label11.Location = New System.Drawing.Point(37, 694)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(58, 23)
+        Me.Label11.TabIndex = 27
+        Me.Label11.Text = "Date :"
+        '
+        'dateLbl
+        '
+        Me.dateLbl.AutoSize = True
+        Me.dateLbl.BackColor = System.Drawing.Color.Transparent
+        Me.dateLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dateLbl.ForeColor = System.Drawing.Color.White
+        Me.dateLbl.Location = New System.Drawing.Point(120, 694)
+        Me.dateLbl.Name = "dateLbl"
+        Me.dateLbl.Size = New System.Drawing.Size(82, 23)
+        Me.dateLbl.TabIndex = 26
+        Me.dateLbl.Text = "Sept 123"
+        '
+        'date_timelbl
+        '
+        Me.date_timelbl.AutoSize = True
+        Me.date_timelbl.BackColor = System.Drawing.Color.Transparent
+        Me.date_timelbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.date_timelbl.ForeColor = System.Drawing.Color.White
+        Me.date_timelbl.Location = New System.Drawing.Point(37, 730)
+        Me.date_timelbl.Name = "date_timelbl"
+        Me.date_timelbl.Size = New System.Drawing.Size(65, 23)
+        Me.date_timelbl.TabIndex = 25
+        Me.date_timelbl.Text = "Time : "
+        '
+        'Timer1
+        '
         '
         'Dashboard
         '
@@ -176,4 +237,9 @@ Partial Class Dashboard
     Friend WithEvents usermanagementBTN As Button
     Friend WithEvents Button3 As Button
     Friend WithEvents Panel1 As Panel
+    Friend WithEvents timeLbl As Label
+    Friend WithEvents Label11 As Label
+    Friend WithEvents dateLbl As Label
+    Friend WithEvents date_timelbl As Label
+    Friend WithEvents Timer1 As Timer
 End Class
