@@ -55,7 +55,7 @@ Partial Class login
         Me.brandPanel.Dock = System.Windows.Forms.DockStyle.Left
         Me.brandPanel.Location = New System.Drawing.Point(0, 0)
         Me.brandPanel.Name = "brandPanel"
-        Me.brandPanel.Size = New System.Drawing.Size(420, 674)
+        Me.brandPanel.Size = New System.Drawing.Size(414, 674)
         Me.brandPanel.TabIndex = 1
         '
         'PictureBox2
@@ -127,9 +127,9 @@ Partial Class login
         Me.loginPanel.Controls.Add(Me.showpasschckbox)
         Me.loginPanel.Controls.Add(Me.loginBTN)
         Me.loginPanel.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.loginPanel.Location = New System.Drawing.Point(420, 0)
+        Me.loginPanel.Location = New System.Drawing.Point(414, 0)
         Me.loginPanel.Name = "loginPanel"
-        Me.loginPanel.Size = New System.Drawing.Size(801, 674)
+        Me.loginPanel.Size = New System.Drawing.Size(807, 674)
         Me.loginPanel.TabIndex = 0
         '
         'formTitle

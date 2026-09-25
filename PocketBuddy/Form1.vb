@@ -174,7 +174,15 @@ Public Class Form1
 
         Dim hasCapital As Boolean = (passwordBox.Text <> passwordBox.Text.ToLower())
         Dim hasNumber As Boolean = False
+        Dim HasSpecial As Boolean = False
 
+
+        For Each Character As Char In passwordBox.Text
+            If Not Char.IsLetterOrDigit(Character) Then
+                HasSpecial = True
+
+            End If
+        Next
         For i As Integer = 1 To passwordBox.Text.Length
             If IsNumeric(Mid(passwordBox.Text, i, 1)) Then
                 hasNumber = True
@@ -225,6 +233,9 @@ Public Class Form1
             MsgBox("Password must have at least one capital letter", MsgBoxStyle.Critical)
         ElseIf hasNumber = False Then
             MsgBox("Password must have at least one number", MsgBoxStyle.Critical)
+        ElseIf HasSpecial = False Then
+            MsgBox("Password must have at least one Special Character", MsgBoxStyle.Critical)
+
 
 
         ElseIf confirmpassBox.Text = "" Then

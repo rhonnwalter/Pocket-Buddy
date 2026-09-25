@@ -332,6 +332,7 @@ Partial Class Form1
         '
         'roleComboBox
         '
+        Me.roleComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.roleComboBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.roleComboBox.FormattingEnabled = True
         Me.roleComboBox.Items.AddRange(New Object() {"Admin", "Staff"})

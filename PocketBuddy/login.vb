@@ -23,10 +23,10 @@ Public Class login
         If usernameBox.Text = "" Then
             MsgBox("Username must be filled", MsgBoxStyle.Critical)
 
-        ElseIf usernameBox.Text = "" Then
-            MsgBox("Username must be filled", MsgBoxStyle.Critical)
+        ElseIf passwordBox.Text = "" Then
+            MsgBox("Password must be filled", MsgBoxStyle.Critical)
         Else
-            query = "select * from USER_INFORMATION where Username = '" & usernameBox.Text & "' And Password = '" & passwordBox.Text & "'"
+            query = "select * from USER_INFORMATION where Username Collate Latin1_General_CS_AS = '" & usernameBox.Text & "' And Password Collate Latin1_General_CS_AS = '" & passwordBox.Text & "'"
             cmd = New SqlClient.SqlCommand(query, sqlconn)
             dr = cmd.ExecuteReader
             While dr.Read
@@ -80,6 +80,10 @@ Public Class login
     End Sub
 
     Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
 
     End Sub
 End Class
