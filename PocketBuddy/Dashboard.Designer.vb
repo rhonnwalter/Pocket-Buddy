@@ -33,12 +33,12 @@ Partial Class Dashboard
         Me.Button1 = New System.Windows.Forms.Button()
         Me.recordStocksBTN = New System.Windows.Forms.Button()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.brandTitle = New System.Windows.Forms.Label()
         Me.timeLbl = New System.Windows.Forms.Label()
         Me.Label11 = New System.Windows.Forms.Label()
-        Me.dateLbl = New System.Windows.Forms.Label()
         Me.date_timelbl = New System.Windows.Forms.Label()
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
-        Me.brandTitle = New System.Windows.Forms.Label()
+        Me.dateLbl = New System.Windows.Forms.Label()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -93,7 +93,7 @@ Partial Class Dashboard
         Me.Display.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Display.Location = New System.Drawing.Point(403, 0)
         Me.Display.Name = "Display"
-        Me.Display.Size = New System.Drawing.Size(1521, 1055)
+        Me.Display.Size = New System.Drawing.Size(1499, 1033)
         Me.Display.TabIndex = 4
         '
         'Button3
@@ -158,59 +158,8 @@ Partial Class Dashboard
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Left
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(403, 1055)
+        Me.Panel1.Size = New System.Drawing.Size(403, 1033)
         Me.Panel1.TabIndex = 5
-        '
-        'timeLbl
-        '
-        Me.timeLbl.AutoSize = True
-        Me.timeLbl.BackColor = System.Drawing.Color.Transparent
-        Me.timeLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.timeLbl.ForeColor = System.Drawing.Color.White
-        Me.timeLbl.Location = New System.Drawing.Point(91, 1022)
-        Me.timeLbl.Name = "timeLbl"
-        Me.timeLbl.Size = New System.Drawing.Size(47, 23)
-        Me.timeLbl.TabIndex = 28
-        Me.timeLbl.Text = "1pm"
-        '
-        'Label11
-        '
-        Me.Label11.AutoSize = True
-        Me.Label11.BackColor = System.Drawing.Color.Transparent
-        Me.Label11.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label11.ForeColor = System.Drawing.Color.White
-        Me.Label11.Location = New System.Drawing.Point(8, 986)
-        Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(58, 23)
-        Me.Label11.TabIndex = 27
-        Me.Label11.Text = "Date :"
-        '
-        'dateLbl
-        '
-        Me.dateLbl.AutoSize = True
-        Me.dateLbl.BackColor = System.Drawing.Color.Transparent
-        Me.dateLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dateLbl.ForeColor = System.Drawing.Color.White
-        Me.dateLbl.Location = New System.Drawing.Point(91, 986)
-        Me.dateLbl.Name = "dateLbl"
-        Me.dateLbl.Size = New System.Drawing.Size(82, 23)
-        Me.dateLbl.TabIndex = 26
-        Me.dateLbl.Text = "Sept 123"
-        '
-        'date_timelbl
-        '
-        Me.date_timelbl.AutoSize = True
-        Me.date_timelbl.BackColor = System.Drawing.Color.Transparent
-        Me.date_timelbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.date_timelbl.ForeColor = System.Drawing.Color.White
-        Me.date_timelbl.Location = New System.Drawing.Point(8, 1022)
-        Me.date_timelbl.Name = "date_timelbl"
-        Me.date_timelbl.Size = New System.Drawing.Size(65, 23)
-        Me.date_timelbl.TabIndex = 25
-        Me.date_timelbl.Text = "Time : "
-        '
-        'Timer1
-        '
         '
         'brandTitle
         '
@@ -223,12 +172,63 @@ Partial Class Dashboard
         Me.brandTitle.TabIndex = 29
         Me.brandTitle.Text = "PocketBuddy"
         '
+        'timeLbl
+        '
+        Me.timeLbl.AutoSize = True
+        Me.timeLbl.BackColor = System.Drawing.Color.Transparent
+        Me.timeLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.timeLbl.ForeColor = System.Drawing.Color.White
+        Me.timeLbl.Location = New System.Drawing.Point(94, 952)
+        Me.timeLbl.Name = "timeLbl"
+        Me.timeLbl.Size = New System.Drawing.Size(47, 23)
+        Me.timeLbl.TabIndex = 28
+        Me.timeLbl.Text = "1pm"
+        '
+        'Label11
+        '
+        Me.Label11.AutoSize = True
+        Me.Label11.BackColor = System.Drawing.Color.Transparent
+        Me.Label11.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.ForeColor = System.Drawing.Color.White
+        Me.Label11.Location = New System.Drawing.Point(11, 916)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(58, 23)
+        Me.Label11.TabIndex = 27
+        Me.Label11.Text = "Date :"
+        '
+        'date_timelbl
+        '
+        Me.date_timelbl.AutoSize = True
+        Me.date_timelbl.BackColor = System.Drawing.Color.Transparent
+        Me.date_timelbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.date_timelbl.ForeColor = System.Drawing.Color.White
+        Me.date_timelbl.Location = New System.Drawing.Point(11, 952)
+        Me.date_timelbl.Name = "date_timelbl"
+        Me.date_timelbl.Size = New System.Drawing.Size(65, 23)
+        Me.date_timelbl.TabIndex = 25
+        Me.date_timelbl.Text = "Time : "
+        '
+        'Timer1
+        '
+        '
+        'dateLbl
+        '
+        Me.dateLbl.AutoSize = True
+        Me.dateLbl.BackColor = System.Drawing.Color.Transparent
+        Me.dateLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dateLbl.ForeColor = System.Drawing.Color.White
+        Me.dateLbl.Location = New System.Drawing.Point(94, 916)
+        Me.dateLbl.Name = "dateLbl"
+        Me.dateLbl.Size = New System.Drawing.Size(82, 23)
+        Me.dateLbl.TabIndex = 26
+        Me.dateLbl.Text = "Sept 123"
+        '
         'Dashboard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(20, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(55, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(1924, 1055)
+        Me.ClientSize = New System.Drawing.Size(1902, 1033)
         Me.Controls.Add(Me.Display)
         Me.Controls.Add(Me.Panel1)
         Me.ForeColor = System.Drawing.Color.FromArgb(CType(CType(20, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(55, Byte), Integer))
@@ -252,8 +252,8 @@ Partial Class Dashboard
     Friend WithEvents Panel1 As Panel
     Friend WithEvents timeLbl As Label
     Friend WithEvents Label11 As Label
-    Friend WithEvents dateLbl As Label
     Friend WithEvents date_timelbl As Label
     Friend WithEvents Timer1 As Timer
     Friend WithEvents brandTitle As Label
+    Friend WithEvents dateLbl As Label
 End Class
