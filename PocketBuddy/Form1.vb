@@ -141,6 +141,8 @@ Public Class Form1
         usernameBox.Clear()
         passwordBox.Clear()
         confirmpassBox.Clear()
+
+
     End Sub
 
 

@@ -36,9 +36,12 @@ Partial Class Dashboard
         Me.brandTitle = New System.Windows.Forms.Label()
         Me.timeLbl = New System.Windows.Forms.Label()
         Me.Label11 = New System.Windows.Forms.Label()
-        Me.dateLbl = New System.Windows.Forms.Label()
         Me.date_timelbl = New System.Windows.Forms.Label()
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
+<<<<<<< HEAD
+=======
+        Me.dateLbl = New System.Windows.Forms.Label()
+>>>>>>> 5619bd0fe2cdf3e50e5d23f0f381b886d22b5b42
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -98,7 +101,11 @@ Partial Class Dashboard
         Me.Display.Location = New System.Drawing.Point(302, 0)
         Me.Display.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.Display.Name = "Display"
+<<<<<<< HEAD
         Me.Display.Size = New System.Drawing.Size(1199, 857)
+=======
+        Me.Display.Size = New System.Drawing.Size(1499, 1033)
+>>>>>>> 5619bd0fe2cdf3e50e5d23f0f381b886d22b5b42
         Me.Display.TabIndex = 4
         '
         'Button3
@@ -168,7 +175,11 @@ Partial Class Dashboard
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.Panel1.Name = "Panel1"
+<<<<<<< HEAD
         Me.Panel1.Size = New System.Drawing.Size(302, 857)
+=======
+        Me.Panel1.Size = New System.Drawing.Size(403, 1033)
+>>>>>>> 5619bd0fe2cdf3e50e5d23f0f381b886d22b5b42
         Me.Panel1.TabIndex = 5
         '
         'brandTitle
@@ -176,10 +187,16 @@ Partial Class Dashboard
         Me.brandTitle.AutoSize = True
         Me.brandTitle.Font = New System.Drawing.Font("Segoe UI", 31.0!, System.Drawing.FontStyle.Bold)
         Me.brandTitle.ForeColor = System.Drawing.Color.White
+<<<<<<< HEAD
         Me.brandTitle.Location = New System.Drawing.Point(2, 0)
         Me.brandTitle.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.brandTitle.Name = "brandTitle"
         Me.brandTitle.Size = New System.Drawing.Size(284, 57)
+=======
+        Me.brandTitle.Location = New System.Drawing.Point(3, 0)
+        Me.brandTitle.Name = "brandTitle"
+        Me.brandTitle.Size = New System.Drawing.Size(349, 70)
+>>>>>>> 5619bd0fe2cdf3e50e5d23f0f381b886d22b5b42
         Me.brandTitle.TabIndex = 29
         Me.brandTitle.Text = "PocketBuddy"
         '
@@ -189,10 +206,16 @@ Partial Class Dashboard
         Me.timeLbl.BackColor = System.Drawing.Color.Transparent
         Me.timeLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.timeLbl.ForeColor = System.Drawing.Color.White
+<<<<<<< HEAD
         Me.timeLbl.Location = New System.Drawing.Point(68, 830)
         Me.timeLbl.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.timeLbl.Name = "timeLbl"
         Me.timeLbl.Size = New System.Drawing.Size(39, 19)
+=======
+        Me.timeLbl.Location = New System.Drawing.Point(94, 952)
+        Me.timeLbl.Name = "timeLbl"
+        Me.timeLbl.Size = New System.Drawing.Size(47, 23)
+>>>>>>> 5619bd0fe2cdf3e50e5d23f0f381b886d22b5b42
         Me.timeLbl.TabIndex = 28
         Me.timeLbl.Text = "1pm"
         '
@@ -202,6 +225,7 @@ Partial Class Dashboard
         Me.Label11.BackColor = System.Drawing.Color.Transparent
         Me.Label11.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label11.ForeColor = System.Drawing.Color.White
+<<<<<<< HEAD
         Me.Label11.Location = New System.Drawing.Point(6, 801)
         Me.Label11.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.Label11.Name = "Label11"
@@ -222,28 +246,61 @@ Partial Class Dashboard
         Me.dateLbl.TabIndex = 26
         Me.dateLbl.Text = "inamo"
         '
+=======
+        Me.Label11.Location = New System.Drawing.Point(11, 916)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(58, 23)
+        Me.Label11.TabIndex = 27
+        Me.Label11.Text = "Date :"
+        '
+>>>>>>> 5619bd0fe2cdf3e50e5d23f0f381b886d22b5b42
         'date_timelbl
         '
         Me.date_timelbl.AutoSize = True
         Me.date_timelbl.BackColor = System.Drawing.Color.Transparent
         Me.date_timelbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.date_timelbl.ForeColor = System.Drawing.Color.White
+<<<<<<< HEAD
         Me.date_timelbl.Location = New System.Drawing.Point(6, 830)
         Me.date_timelbl.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.date_timelbl.Name = "date_timelbl"
         Me.date_timelbl.Size = New System.Drawing.Size(54, 19)
+=======
+        Me.date_timelbl.Location = New System.Drawing.Point(11, 952)
+        Me.date_timelbl.Name = "date_timelbl"
+        Me.date_timelbl.Size = New System.Drawing.Size(65, 23)
+>>>>>>> 5619bd0fe2cdf3e50e5d23f0f381b886d22b5b42
         Me.date_timelbl.TabIndex = 25
         Me.date_timelbl.Text = "Time : "
         '
         'Timer1
         '
         '
+<<<<<<< HEAD
+=======
+        'dateLbl
+        '
+        Me.dateLbl.AutoSize = True
+        Me.dateLbl.BackColor = System.Drawing.Color.Transparent
+        Me.dateLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dateLbl.ForeColor = System.Drawing.Color.White
+        Me.dateLbl.Location = New System.Drawing.Point(94, 916)
+        Me.dateLbl.Name = "dateLbl"
+        Me.dateLbl.Size = New System.Drawing.Size(82, 23)
+        Me.dateLbl.TabIndex = 26
+        Me.dateLbl.Text = "Sept 123"
+        '
+>>>>>>> 5619bd0fe2cdf3e50e5d23f0f381b886d22b5b42
         'Dashboard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(20, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(55, Byte), Integer))
+<<<<<<< HEAD
         Me.ClientSize = New System.Drawing.Size(1501, 857)
+=======
+        Me.ClientSize = New System.Drawing.Size(1902, 1033)
+>>>>>>> 5619bd0fe2cdf3e50e5d23f0f381b886d22b5b42
         Me.Controls.Add(Me.Display)
         Me.Controls.Add(Me.Panel1)
         Me.ForeColor = System.Drawing.Color.FromArgb(CType(CType(20, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(55, Byte), Integer))
@@ -268,8 +325,8 @@ Partial Class Dashboard
     Friend WithEvents Panel1 As Panel
     Friend WithEvents timeLbl As Label
     Friend WithEvents Label11 As Label
-    Friend WithEvents dateLbl As Label
     Friend WithEvents date_timelbl As Label
     Friend WithEvents Timer1 As Timer
     Friend WithEvents brandTitle As Label
+    Friend WithEvents dateLbl As Label
 End Class
