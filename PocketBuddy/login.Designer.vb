@@ -76,7 +76,7 @@ Partial Class login
         Me.brandEyebrow.ForeColor = System.Drawing.Color.FromArgb(CType(CType(134, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(178, Byte), Integer))
         Me.brandEyebrow.Location = New System.Drawing.Point(56, 278)
         Me.brandEyebrow.Name = "brandEyebrow"
-        Me.brandEyebrow.Size = New System.Drawing.Size(165, 20)
+        Me.brandEyebrow.Size = New System.Drawing.Size(133, 15)
         Me.brandEyebrow.TabIndex = 1
         Me.brandEyebrow.Text = "YOUR STOCK, SORTED"
         '
@@ -87,7 +87,7 @@ Partial Class login
         Me.brandTitle.ForeColor = System.Drawing.Color.White
         Me.brandTitle.Location = New System.Drawing.Point(51, 310)
         Me.brandTitle.Name = "brandTitle"
-        Me.brandTitle.Size = New System.Drawing.Size(349, 70)
+        Me.brandTitle.Size = New System.Drawing.Size(284, 57)
         Me.brandTitle.TabIndex = 2
         Me.brandTitle.Text = "PocketBuddy"
         '
@@ -139,7 +139,7 @@ Partial Class login
         Me.formTitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(32, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(46, Byte), Integer))
         Me.formTitle.Location = New System.Drawing.Point(138, 134)
         Me.formTitle.Name = "formTitle"
-        Me.formTitle.Size = New System.Drawing.Size(312, 57)
+        Me.formTitle.Size = New System.Drawing.Size(250, 46)
         Me.formTitle.TabIndex = 0
         Me.formTitle.Text = "Welcome back"
         '
@@ -150,7 +150,7 @@ Partial Class login
         Me.formSubtitle.ForeColor = System.Drawing.Color.FromArgb(CType(CType(105, Byte), Integer), CType(CType(121, Byte), Integer), CType(CType(117, Byte), Integer))
         Me.formSubtitle.Location = New System.Drawing.Point(143, 194)
         Me.formSubtitle.Name = "formSubtitle"
-        Me.formSubtitle.Size = New System.Drawing.Size(263, 23)
+        Me.formSubtitle.Size = New System.Drawing.Size(212, 19)
         Me.formSubtitle.TabIndex = 1
         Me.formSubtitle.Text = "Sign in to continue to your stock."
         '
@@ -161,7 +161,7 @@ Partial Class login
         Me.warningLabel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(176, Byte), Integer), CType(CType(72, Byte), Integer), CType(CType(57, Byte), Integer))
         Me.warningLabel.Location = New System.Drawing.Point(145, 235)
         Me.warningLabel.Name = "warningLabel"
-        Me.warningLabel.Size = New System.Drawing.Size(198, 20)
+        Me.warningLabel.Size = New System.Drawing.Size(156, 15)
         Me.warningLabel.TabIndex = 2
         Me.warningLabel.Text = "Sign-in temporarily paused"
         Me.warningLabel.Visible = False
@@ -173,7 +173,7 @@ Partial Class login
         Me.timeLabel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(176, Byte), Integer), CType(CType(72, Byte), Integer), CType(CType(57, Byte), Integer))
         Me.timeLabel.Location = New System.Drawing.Point(349, 235)
         Me.timeLabel.Name = "timeLabel"
-        Me.timeLabel.Size = New System.Drawing.Size(27, 20)
+        Me.timeLabel.Size = New System.Drawing.Size(21, 15)
         Me.timeLabel.TabIndex = 3
         Me.timeLabel.Text = "20"
         Me.timeLabel.Visible = False
@@ -185,7 +185,7 @@ Partial Class login
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(69, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.Label1.Location = New System.Drawing.Point(145, 270)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(80, 20)
+        Me.Label1.Size = New System.Drawing.Size(64, 15)
         Me.Label1.TabIndex = 4
         Me.Label1.Text = "Username"
         '
@@ -197,7 +197,7 @@ Partial Class login
         Me.usernameBox.ForeColor = System.Drawing.Color.FromArgb(CType(CType(32, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(46, Byte), Integer))
         Me.usernameBox.Location = New System.Drawing.Point(145, 298)
         Me.usernameBox.Name = "usernameBox"
-        Me.usernameBox.Size = New System.Drawing.Size(510, 32)
+        Me.usernameBox.Size = New System.Drawing.Size(510, 27)
         Me.usernameBox.TabIndex = 0
         '
         'Label2
@@ -207,7 +207,7 @@ Partial Class login
         Me.Label2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(51, Byte), Integer), CType(CType(69, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.Label2.Location = New System.Drawing.Point(145, 354)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(76, 20)
+        Me.Label2.Size = New System.Drawing.Size(59, 15)
         Me.Label2.TabIndex = 5
         Me.Label2.Text = "Password"
         '
@@ -219,7 +219,7 @@ Partial Class login
         Me.passwordBox.ForeColor = System.Drawing.Color.FromArgb(CType(CType(32, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(46, Byte), Integer))
         Me.passwordBox.Location = New System.Drawing.Point(145, 382)
         Me.passwordBox.Name = "passwordBox"
-        Me.passwordBox.Size = New System.Drawing.Size(510, 32)
+        Me.passwordBox.Size = New System.Drawing.Size(510, 27)
         Me.passwordBox.TabIndex = 1
         '
         'showpasschckbox
@@ -229,7 +229,7 @@ Partial Class login
         Me.showpasschckbox.ForeColor = System.Drawing.Color.FromArgb(CType(CType(83, Byte), Integer), CType(CType(101, Byte), Integer), CType(CType(96, Byte), Integer))
         Me.showpasschckbox.Location = New System.Drawing.Point(145, 427)
         Me.showpasschckbox.Name = "showpasschckbox"
-        Me.showpasschckbox.Size = New System.Drawing.Size(134, 24)
+        Me.showpasschckbox.Size = New System.Drawing.Size(108, 19)
         Me.showpasschckbox.TabIndex = 2
         Me.showpasschckbox.Text = "Show password"
         Me.showpasschckbox.UseVisualStyleBackColor = True
@@ -251,7 +251,7 @@ Partial Class login
         'login
         '
         Me.AcceptButton = Me.loginBTN
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 20.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(248, Byte), Integer), CType(CType(250, Byte), Integer), CType(CType(249, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(1221, 674)
