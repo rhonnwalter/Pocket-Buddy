@@ -87,8 +87,4 @@ Public Class login
 
     End Sub
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 5619bd0fe2cdf3e50e5d23f0f381b886d22b5b42
 End Class

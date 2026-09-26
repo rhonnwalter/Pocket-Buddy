@@ -37,7 +37,7 @@
     End Sub
 
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
-        dateLbl.Text = DateTime.Now.ToString("MM/dd/yyyy")
+        datetodayLbl.Text = DateTime.Now.ToString("MM/dd/yyyy")
         timeLbl.Text = DateTime.Now.ToString("hh:mm:ss tt")
 
     End Sub
