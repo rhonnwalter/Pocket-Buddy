@@ -31,12 +31,14 @@ Partial Class Form1
         Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column9 = New System.Windows.Forms.DataGridViewButtonColumn()
         Me.Delete = New System.Windows.Forms.DataGridViewButtonColumn()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
         Me.AddToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.UpdateToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ClearToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CancelToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.useridBox = New System.Windows.Forms.TextBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.firstnameBox = New System.Windows.Forms.TextBox()
@@ -56,10 +58,14 @@ Partial Class Form1
         Me.Label9 = New System.Windows.Forms.Label()
         Me.confirmpassBox = New System.Windows.Forms.TextBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Label10 = New System.Windows.Forms.Label()
+        Me.userPictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         CType(Me.usermanagementGrid, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.MenuStrip1.SuspendLayout()
         Me.Panel1.SuspendLayout()
+        CType(Me.userPictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -70,7 +76,7 @@ Partial Class Form1
         Me.usermanagementGrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.usermanagementGrid.BackgroundColor = System.Drawing.SystemColors.Info
         Me.usermanagementGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.usermanagementGrid.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column1, Me.Column2, Me.Column3, Me.Column4, Me.Column5, Me.Column6, Me.Column7, Me.Column8, Me.Column9, Me.Delete})
+        Me.usermanagementGrid.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column1, Me.Column2, Me.Column3, Me.Column4, Me.Column5, Me.Column6, Me.Column7, Me.Column8, Me.Column10, Me.Column9, Me.Delete})
         Me.usermanagementGrid.Dock = System.Windows.Forms.DockStyle.Fill
         Me.usermanagementGrid.Location = New System.Drawing.Point(0, 0)
         Me.usermanagementGrid.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
@@ -137,6 +143,13 @@ Partial Class Form1
         Me.Column8.Name = "Column8"
         Me.Column8.ReadOnly = True
         '
+        'Column10
+        '
+        Me.Column10.HeaderText = "User Image"
+        Me.Column10.MinimumWidth = 6
+        Me.Column10.Name = "Column10"
+        Me.Column10.ReadOnly = True
+        '
         'Column9
         '
         Me.Column9.HeaderText = "Edit"
@@ -160,7 +173,7 @@ Partial Class Form1
         Me.MenuStrip1.BackColor = System.Drawing.Color.FromArgb(CType(CType(20, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(55, Byte), Integer))
         Me.MenuStrip1.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.MenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
-        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddToolStripMenuItem, Me.UpdateToolStripMenuItem, Me.ClearToolStripMenuItem})
+        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddToolStripMenuItem, Me.UpdateToolStripMenuItem, Me.ClearToolStripMenuItem, Me.CancelToolStripMenuItem})
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
         Me.MenuStrip1.Padding = New System.Windows.Forms.Padding(5, 2, 0, 2)
@@ -189,10 +202,18 @@ Partial Class Form1
         Me.ClearToolStripMenuItem.Size = New System.Drawing.Size(74, 32)
         Me.ClearToolStripMenuItem.Text = "Clear"
         '
+        'CancelToolStripMenuItem
+        '
+        Me.CancelToolStripMenuItem.ForeColor = System.Drawing.SystemColors.ButtonFace
+        Me.CancelToolStripMenuItem.Name = "CancelToolStripMenuItem"
+        Me.CancelToolStripMenuItem.Size = New System.Drawing.Size(88, 32)
+        Me.CancelToolStripMenuItem.Text = "Cancel"
+        Me.CancelToolStripMenuItem.Visible = False
+        '
         'useridBox
         '
         Me.useridBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.useridBox.Location = New System.Drawing.Point(25, 91)
+        Me.useridBox.Location = New System.Drawing.Point(27, 331)
         Me.useridBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.useridBox.Name = "useridBox"
         Me.useridBox.ReadOnly = True
@@ -204,7 +225,7 @@ Partial Class Form1
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.Black
-        Me.Label1.Location = New System.Drawing.Point(21, 55)
+        Me.Label1.Location = New System.Drawing.Point(23, 295)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(68, 23)
         Me.Label1.TabIndex = 3
@@ -213,7 +234,7 @@ Partial Class Form1
         'firstnameBox
         '
         Me.firstnameBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.firstnameBox.Location = New System.Drawing.Point(25, 160)
+        Me.firstnameBox.Location = New System.Drawing.Point(27, 400)
         Me.firstnameBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.firstnameBox.Name = "firstnameBox"
         Me.firstnameBox.Size = New System.Drawing.Size(184, 30)
@@ -224,7 +245,7 @@ Partial Class Form1
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.Black
-        Me.Label2.Location = New System.Drawing.Point(21, 135)
+        Me.Label2.Location = New System.Drawing.Point(23, 375)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(97, 23)
         Me.Label2.TabIndex = 5
@@ -233,7 +254,7 @@ Partial Class Form1
         'middlenameBox
         '
         Me.middlenameBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.middlenameBox.Location = New System.Drawing.Point(25, 226)
+        Me.middlenameBox.Location = New System.Drawing.Point(27, 466)
         Me.middlenameBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.middlenameBox.Name = "middlenameBox"
         Me.middlenameBox.Size = New System.Drawing.Size(184, 30)
@@ -242,7 +263,7 @@ Partial Class Form1
         'lastnameBox
         '
         Me.lastnameBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lastnameBox.Location = New System.Drawing.Point(25, 296)
+        Me.lastnameBox.Location = New System.Drawing.Point(27, 536)
         Me.lastnameBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.lastnameBox.Name = "lastnameBox"
         Me.lastnameBox.Size = New System.Drawing.Size(184, 30)
@@ -251,7 +272,7 @@ Partial Class Form1
         'ageBox
         '
         Me.ageBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ageBox.Location = New System.Drawing.Point(25, 358)
+        Me.ageBox.Location = New System.Drawing.Point(27, 598)
         Me.ageBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.ageBox.Name = "ageBox"
         Me.ageBox.Size = New System.Drawing.Size(184, 30)
@@ -260,7 +281,7 @@ Partial Class Form1
         'usernameBox
         '
         Me.usernameBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.usernameBox.Location = New System.Drawing.Point(25, 547)
+        Me.usernameBox.Location = New System.Drawing.Point(26, 759)
         Me.usernameBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.usernameBox.Name = "usernameBox"
         Me.usernameBox.Size = New System.Drawing.Size(184, 30)
@@ -269,7 +290,7 @@ Partial Class Form1
         'passwordBox
         '
         Me.passwordBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.passwordBox.Location = New System.Drawing.Point(25, 616)
+        Me.passwordBox.Location = New System.Drawing.Point(26, 828)
         Me.passwordBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.passwordBox.Name = "passwordBox"
         Me.passwordBox.Size = New System.Drawing.Size(184, 30)
@@ -280,7 +301,7 @@ Partial Class Form1
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.Black
-        Me.Label3.Location = New System.Drawing.Point(21, 201)
+        Me.Label3.Location = New System.Drawing.Point(23, 441)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(119, 23)
         Me.Label3.TabIndex = 12
@@ -291,7 +312,7 @@ Partial Class Form1
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.Color.Black
-        Me.Label4.Location = New System.Drawing.Point(21, 271)
+        Me.Label4.Location = New System.Drawing.Point(23, 511)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(94, 23)
         Me.Label4.TabIndex = 13
@@ -302,7 +323,7 @@ Partial Class Form1
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.SystemColors.Desktop
-        Me.Label5.Location = New System.Drawing.Point(22, 333)
+        Me.Label5.Location = New System.Drawing.Point(24, 573)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(42, 23)
         Me.Label5.TabIndex = 14
@@ -313,7 +334,7 @@ Partial Class Form1
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.SystemColors.Desktop
-        Me.Label6.Location = New System.Drawing.Point(22, 398)
+        Me.Label6.Location = New System.Drawing.Point(24, 638)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(45, 23)
         Me.Label6.TabIndex = 15
@@ -324,7 +345,7 @@ Partial Class Form1
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.Black
-        Me.Label7.Location = New System.Drawing.Point(22, 522)
+        Me.Label7.Location = New System.Drawing.Point(23, 734)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(89, 23)
         Me.Label7.TabIndex = 16
@@ -336,7 +357,7 @@ Partial Class Form1
         Me.roleComboBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.roleComboBox.FormattingEnabled = True
         Me.roleComboBox.Items.AddRange(New Object() {"Admin", "Staff"})
-        Me.roleComboBox.Location = New System.Drawing.Point(25, 428)
+        Me.roleComboBox.Location = New System.Drawing.Point(27, 668)
         Me.roleComboBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.roleComboBox.Name = "roleComboBox"
         Me.roleComboBox.Size = New System.Drawing.Size(184, 31)
@@ -347,7 +368,7 @@ Partial Class Form1
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.SystemColors.Desktop
-        Me.Label8.Location = New System.Drawing.Point(22, 591)
+        Me.Label8.Location = New System.Drawing.Point(23, 803)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(85, 23)
         Me.Label8.TabIndex = 17
@@ -358,7 +379,7 @@ Partial Class Form1
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.Color.Black
-        Me.Label9.Location = New System.Drawing.Point(22, 647)
+        Me.Label9.Location = New System.Drawing.Point(23, 868)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(156, 23)
         Me.Label9.TabIndex = 20
@@ -367,7 +388,7 @@ Partial Class Form1
         'confirmpassBox
         '
         Me.confirmpassBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.confirmpassBox.Location = New System.Drawing.Point(25, 682)
+        Me.confirmpassBox.Location = New System.Drawing.Point(26, 903)
         Me.confirmpassBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.confirmpassBox.Name = "confirmpassBox"
         Me.confirmpassBox.Size = New System.Drawing.Size(184, 30)
@@ -376,6 +397,8 @@ Partial Class Form1
         'Panel1
         '
         Me.Panel1.BackColor = System.Drawing.SystemColors.Info
+        Me.Panel1.Controls.Add(Me.Label10)
+        Me.Panel1.Controls.Add(Me.userPictureBox1)
         Me.Panel1.Controls.Add(Me.roleComboBox)
         Me.Panel1.Controls.Add(Me.Label9)
         Me.Panel1.Controls.Add(Me.useridBox)
@@ -400,6 +423,28 @@ Partial Class Form1
         Me.Panel1.Size = New System.Drawing.Size(280, 972)
         Me.Panel1.TabIndex = 21
         '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.Black
+        Me.Label10.Location = New System.Drawing.Point(24, 29)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(100, 23)
+        Me.Label10.TabIndex = 22
+        Me.Label10.Text = "User Image"
+        '
+        'userPictureBox1
+        '
+        Me.userPictureBox1.BackColor = System.Drawing.SystemColors.ControlLight
+        Me.userPictureBox1.ErrorImage = Nothing
+        Me.userPictureBox1.Location = New System.Drawing.Point(26, 79)
+        Me.userPictureBox1.Name = "userPictureBox1"
+        Me.userPictureBox1.Size = New System.Drawing.Size(209, 191)
+        Me.userPictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.userPictureBox1.TabIndex = 21
+        Me.userPictureBox1.TabStop = False
+        '
         'Panel2
         '
         Me.Panel2.BackColor = System.Drawing.Color.RosyBrown
@@ -409,6 +454,10 @@ Partial Class Form1
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(1493, 972)
         Me.Panel2.TabIndex = 22
+        '
+        'OpenFileDialog1
+        '
+        Me.OpenFileDialog1.FileName = "OpenFileDialog1"
         '
         'Form1
         '
@@ -431,6 +480,7 @@ Partial Class Form1
         Me.MenuStrip1.PerformLayout()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
+        CType(Me.userPictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel2.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -459,6 +509,10 @@ Partial Class Form1
     Friend WithEvents roleComboBox As ComboBox
     Friend WithEvents Label8 As Label
     Friend WithEvents Label9 As Label
+    Friend WithEvents confirmpassBox As TextBox
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents userPictureBox1 As PictureBox
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
@@ -467,9 +521,10 @@ Partial Class Form1
     Friend WithEvents Column6 As DataGridViewTextBoxColumn
     Friend WithEvents Column7 As DataGridViewTextBoxColumn
     Friend WithEvents Column8 As DataGridViewTextBoxColumn
+    Friend WithEvents Column10 As DataGridViewTextBoxColumn
     Friend WithEvents Column9 As DataGridViewButtonColumn
     Friend WithEvents Delete As DataGridViewButtonColumn
-    Friend WithEvents confirmpassBox As TextBox
-    Friend WithEvents Panel2 As Panel
-    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Label10 As Label
+    Friend WithEvents OpenFileDialog1 As OpenFileDialog
+    Friend WithEvents CancelToolStripMenuItem As ToolStripMenuItem
 End Class

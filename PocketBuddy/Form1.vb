@@ -59,11 +59,35 @@ Public Class Form1
         End Try
     End Sub
 
+
+    Sub viewImage()
+        Dim img() As Byte
+        query = "Select * from USER_INFORMATION where UserId = '" & useridBox.Text & "'"
+        cmd = New SqlClient.SqlCommand(query, sqlconn)
+        dr = cmd.ExecuteReader
+
+        While dr.Read
+            If IsDBNull(dr("Userimage")) Then
+                userPictureBox1.Image = Nothing
+            Else
+                img = dr("Userimage")
+                Dim ms As New MemoryStream(img)
+                userPictureBox1.Image = Image.FromStream(ms)
+            End If
+
+
+
+        End While
+        dr.Close()
+        cmd.Dispose()
+
+    End Sub
     Sub adddata()
         Dim ms As New MemoryStream
+        userPictureBox1.Image.Save(ms, userPictureBox1.Image.RawFormat)
 
-        query = "Insert into USER_INFORMATION (UserID,FirstName,MiddleName,LastName,Age,Role,Username,Password)
-            values (@UserID,@FirstName,@MiddleName,@LastName,@Age,@Role,@Username,@Password)"
+        query = "Insert into USER_INFORMATION (UserID,FirstName,MiddleName,LastName,Age,Role,Username,Password,Userimage)
+            values (@UserID,@FirstName,@MiddleName,@LastName,@Age,@Role,@Username,@Password,@Userimage)"
         cmd = New SqlClient.SqlCommand(query, sqlconn)
         With cmd.Parameters
             .AddWithValue("@UserID", useridBox.Text)
@@ -74,6 +98,7 @@ Public Class Form1
             .AddWithValue("@Role", roleComboBox.Text)
             .AddWithValue("@Username", usernameBox.Text)
             .AddWithValue("@Password", passwordBox.Text)
+            .AddWithValue("@Userimage", ms.ToArray())
 
         End With
         cmd.ExecuteNonQuery()
@@ -83,8 +108,9 @@ Public Class Form1
     End Sub
 
     Sub updatedata()
+        Dim ms As New MemoryStream
         query = "Update USER_INFORMATION Set FirstName = @FirstName, MiddleName = @MiddleName, LastName = @Lastname, Age = @Age, Role = @Role,
-                  Username = @Username, Password = @Password Where UserID = '" & useridBox.Text & "' "
+                  Username = @Username, Password = @Password, Userimage = @Userimage Where UserID = '" & useridBox.Text & "' "
         cmd = New SqlClient.SqlCommand(query, sqlconn)
         With cmd.Parameters
             .AddWithValue("FirstName", firstnameBox.Text)
@@ -94,6 +120,7 @@ Public Class Form1
             .AddWithValue("@Role", roleComboBox.Text)
             .AddWithValue("@Username", usernameBox.Text)
             .AddWithValue("@Password", passwordBox.Text)
+            .AddWithValue("@Userimage", ms.ToArray())
         End With
         cmd.ExecuteNonQuery()
         cmd.Dispose()
@@ -117,7 +144,7 @@ Public Class Form1
         cmd = New SqlClient.SqlCommand(query, sqlconn)
         dr = cmd.ExecuteReader
         While dr.Read
-            usermanagementGrid.Rows.Add(dr("UserId"), dr("FirstName"), dr("MiddleName"), dr("LastName"), dr("Age"), dr("Role"), dr("Username"), dr("Password"), "EDIT", "DELETE")
+            usermanagementGrid.Rows.Add(dr("UserId"), dr("FirstName"), dr("MiddleName"), dr("LastName"), dr("Age"), dr("Role"), dr("Username"), dr("Password"), dr("Userimage"), "EDIT", "DELETE")
         End While
         cmd.Dispose()
         dr.Close()
@@ -133,6 +160,7 @@ Public Class Form1
     End Sub
 
     Sub clear()
+        userPictureBox1.Image = Nothing
         firstnameBox.Clear()
         middlenameBox.Clear()
         lastnameBox.Clear()
@@ -143,11 +171,12 @@ Public Class Form1
         confirmpassBox.Clear()
 
 
+
     End Sub
 
 
     Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles usermanagementGrid.CellContentClick
-        If e.ColumnIndex = 8 Then
+        If e.ColumnIndex = 9 Then
             Dim i As Integer = usermanagementGrid.CurrentRow.Index
 
             useridBox.Text = usermanagementGrid.Item(0, i).Value
@@ -157,10 +186,12 @@ Public Class Form1
             ageBox.Text = usermanagementGrid.Item(4, i).Value
             roleComboBox.Text = usermanagementGrid.Item(5, i).Value
             usernameBox.Text = usermanagementGrid.Item(6, i).Value
+            viewImage()
+
             UpdateToolStripMenuItem.Visible = True
             AddToolStripMenuItem.Visible = False
 
-        ElseIf e.ColumnIndex = 9 Then
+        ElseIf e.ColumnIndex = 10 Then
             Dim confirm = MsgBox("Do you want to delete this good shi?", MsgBoxStyle.YesNo)
             If confirm = MsgBoxResult.Yes Then
                 Dim i As Integer = usermanagementGrid.CurrentRow.Index
@@ -363,5 +394,32 @@ Public Class Form1
 
     Private Sub Label5_Click(sender As Object, e As EventArgs) Handles Label5.Click
 
+    End Sub
+
+    Private Sub userPictureBox1_Click(sender As Object, e As EventArgs) Handles userPictureBox1.Click
+        OpenFileDialog1.FileName = ""
+        OpenFileDialog1.Filter = "Image Files (*.jpg,*.png)|*.jpg,*.png"
+
+        If OpenFileDialog1.ShowDialog = Windows.Forms.DialogResult.OK Then
+            userPictureBox1.Image = Image.FromFile(OpenFileDialog1.FileName)
+        End If
+
+    End Sub
+
+    Private Sub CancelToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CancelToolStripMenuItem.Click
+        useridBox.Clear()
+        firstnameBox.Clear()
+        middlenameBox.Clear()
+        lastnameBox.Clear()
+        ageBox.Clear()
+        roleComboBox.SelectedIndex = -1
+        usernameBox.Clear()
+        passwordBox.Clear()
+        confirmpassBox.Clear()
+        userPictureBox1.Image = Nothing
+
+        AddToolStripMenuItem.Visible = True
+        UpdateToolStripMenuItem.Visible = False
+        CancelToolStripMenuItem.Visible = False
     End Sub
 End Class
