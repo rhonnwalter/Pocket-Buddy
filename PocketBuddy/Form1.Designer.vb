@@ -22,6 +22,9 @@ Partial Class Form1
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Dim ChartArea1 As System.Windows.Forms.DataVisualization.Charting.ChartArea = New System.Windows.Forms.DataVisualization.Charting.ChartArea()
+        Dim Legend1 As System.Windows.Forms.DataVisualization.Charting.Legend = New System.Windows.Forms.DataVisualization.Charting.Legend()
+        Dim Series1 As System.Windows.Forms.DataVisualization.Charting.Series = New System.Windows.Forms.DataVisualization.Charting.Series()
         Me.usermanagementGrid = New System.Windows.Forms.DataGridView()
         Me.Column1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -39,6 +42,7 @@ Partial Class Form1
         Me.UpdateToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ClearToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.CancelToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.TestToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.useridBox = New System.Windows.Forms.TextBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.firstnameBox = New System.Windows.Forms.TextBox()
@@ -62,12 +66,15 @@ Partial Class Form1
         Me.userPictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
-        Me.TestToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.chtUsers = New System.Windows.Forms.DataVisualization.Charting.Chart()
+        Me.cboFilterRole = New System.Windows.Forms.TextBox()
+        Me.txtSearch = New System.Windows.Forms.TextBox()
         CType(Me.usermanagementGrid, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.MenuStrip1.SuspendLayout()
         Me.Panel1.SuspendLayout()
         CType(Me.userPictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel2.SuspendLayout()
+        CType(Me.chtUsers, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'usermanagementGrid
@@ -209,6 +216,12 @@ Partial Class Form1
         Me.CancelToolStripMenuItem.Name = "CancelToolStripMenuItem"
         Me.CancelToolStripMenuItem.Size = New System.Drawing.Size(88, 32)
         Me.CancelToolStripMenuItem.Text = "Cancel"
+        '
+        'TestToolStripMenuItem
+        '
+        Me.TestToolStripMenuItem.Name = "TestToolStripMenuItem"
+        Me.TestToolStripMenuItem.Size = New System.Drawing.Size(64, 32)
+        Me.TestToolStripMenuItem.Text = "Test"
         '
         'useridBox
         '
@@ -448,6 +461,7 @@ Partial Class Form1
         'Panel2
         '
         Me.Panel2.BackColor = System.Drawing.Color.RosyBrown
+        Me.Panel2.Controls.Add(Me.chtUsers)
         Me.Panel2.Controls.Add(Me.usermanagementGrid)
         Me.Panel2.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel2.Location = New System.Drawing.Point(280, 36)
@@ -459,11 +473,35 @@ Partial Class Form1
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
         '
-        'TestToolStripMenuItem
+        'chtUsers
         '
-        Me.TestToolStripMenuItem.Name = "TestToolStripMenuItem"
-        Me.TestToolStripMenuItem.Size = New System.Drawing.Size(64, 32)
-        Me.TestToolStripMenuItem.Text = "Test"
+        ChartArea1.Name = "ChartArea1"
+        Me.chtUsers.ChartAreas.Add(ChartArea1)
+        Legend1.Name = "Legend1"
+        Me.chtUsers.Legends.Add(Legend1)
+        Me.chtUsers.Location = New System.Drawing.Point(106, 629)
+        Me.chtUsers.Name = "chtUsers"
+        Series1.ChartArea = "ChartArea1"
+        Series1.Legend = "Legend1"
+        Series1.Name = "Series1"
+        Me.chtUsers.Series.Add(Series1)
+        Me.chtUsers.Size = New System.Drawing.Size(877, 229)
+        Me.chtUsers.TabIndex = 23
+        Me.chtUsers.Text = "Chart1"
+        '
+        'cboFilterRole
+        '
+        Me.cboFilterRole.Location = New System.Drawing.Point(430, 8)
+        Me.cboFilterRole.Name = "cboFilterRole"
+        Me.cboFilterRole.Size = New System.Drawing.Size(100, 22)
+        Me.cboFilterRole.TabIndex = 23
+        '
+        'txtSearch
+        '
+        Me.txtSearch.Location = New System.Drawing.Point(604, 8)
+        Me.txtSearch.Name = "txtSearch"
+        Me.txtSearch.Size = New System.Drawing.Size(100, 22)
+        Me.txtSearch.TabIndex = 24
         '
         'Form1
         '
@@ -472,6 +510,8 @@ Partial Class Form1
         Me.BackColor = System.Drawing.Color.DimGray
         Me.ClientSize = New System.Drawing.Size(1773, 1008)
         Me.ControlBox = False
+        Me.Controls.Add(Me.txtSearch)
+        Me.Controls.Add(Me.cboFilterRole)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.MenuStrip1)
@@ -488,6 +528,7 @@ Partial Class Form1
         Me.Panel1.PerformLayout()
         CType(Me.userPictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel2.ResumeLayout(False)
+        CType(Me.chtUsers, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -534,4 +575,7 @@ Partial Class Form1
     Friend WithEvents OpenFileDialog1 As OpenFileDialog
     Friend WithEvents CancelToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents TestToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents chtUsers As DataVisualization.Charting.Chart
+    Friend WithEvents cboFilterRole As TextBox
+    Friend WithEvents txtSearch As TextBox
 End Class

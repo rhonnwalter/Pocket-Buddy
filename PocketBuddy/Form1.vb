@@ -1,6 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Diagnostics.Eventing.Reader
 Imports System.IO
+Imports System.Windows.Forms.DataVisualization.Charting
 Public Class Form1
 
 
@@ -12,10 +13,36 @@ Public Class Form1
 
         connect()
         readdata()
+        loadchart()
         Roles()
 
         AutoNumber()
     End Sub
+
+    Sub loadchart()
+        chtUsers.Series.Clear()
+        chtUsers.Titles.Clear()
+        chtUsers.Legends.Clear()
+        chtUsers.Titles.Add("Users per role")
+
+        Dim s As New Series("Users")
+        s.ChartType = SeriesChartType.Column
+        s.IsValueShownAsLabel = True
+
+        query = "Select Role, COUNT(*) as Total from USER_INFORMATION GROUP BY Role"
+        cmd = New SqlClient.SqlCommand(query, sqlconn)
+        dr = cmd.ExecuteReader
+        While dr.Read
+            s.Points.AddXY(dr("Role").ToString(), CInt(dr("Total")))
+        End While
+        dr.Close()
+        cmd.Dispose()
+
+        chtUsers.Series.Add(s)
+
+    End Sub
+
+
 
 
     Sub AutoNumber()
@@ -136,14 +163,30 @@ Public Class Form1
 
     Sub readdata()
         usermanagementGrid.Rows.Clear()
-        query = "Select * from USER_INFORMATION ORDER BY UserID ASC"
+
+        query = "Select * from USER_INFORMATION " &
+            "WHERE (FirstName LIKE @s OR MiddleName LIKE @s OR LastName LIKE @s OR Username LIKE @s)"
+
+        If cboFilterRole.Text <> "" AndAlso cboFilterRole.Text <> "All" Then
+            query &= " AND Role = @role"
+        End If
+
+        query &= " ORDER BY UserID ASC"
+
         cmd = New SqlClient.SqlCommand(query, sqlconn)
+        cmd.Parameters.AddWithValue("@s", "%" & txtSearch.Text.Trim() & "%")
+        If cboFilterRole.Text <> "" AndAlso cboFilterRole.Text <> "All" Then
+            cmd.Parameters.AddWithValue("@role", cboFilterRole.Text)
+        End If
+
         dr = cmd.ExecuteReader
         While dr.Read
             usermanagementGrid.Rows.Add(dr("UserId"), dr("FirstName"), dr("MiddleName"), dr("LastName"), dr("Age"), dr("Role"), dr("Username"), dr("Password"), dr("Userimage"), "EDIT", "DELETE")
         End While
         cmd.Dispose()
         dr.Close()
+
+        loadchart()
 
     End Sub
 

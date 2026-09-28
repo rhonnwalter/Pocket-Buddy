@@ -45,51 +45,7 @@ Public Class Dashboard
 
     Private Sub Dashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Timer1.Start()
-        Chart1.Series.Clear()
-        Chart1.ChartAreas.Clear()
-        Chart1.Legends.Clear()
 
-
-        Chart1.BackColor = Color.FromArgb(31, 85, 68)
-
-        ' Step 3: Create and configure the chart area
-        Dim ca As New ChartArea("StockArea")
-        ca.BackColor = Color.FromArgb(25, 70, 56)
-        ca.BorderColor = Color.Transparent
-        ca.AxisX.Minimum = 0
-        ca.AxisX.Maximum = 100
-        ca.AxisX.LabelStyle.ForeColor = Color.FromArgb(180, 255, 255, 255)
-        ca.AxisX.LineColor = Color.FromArgb(60, 255, 255, 255)
-        ca.AxisX.MajorGrid.LineColor = Color.FromArgb(30, 255, 255, 255)
-
-        ca.AxisY.LabelStyle.ForeColor = Color.FromArgb(200, 255, 255, 255)
-        ca.AxisY.LineColor = Color.Transparent
-        ca.AxisY.MajorGrid.Enabled = False
-        Chart1.ChartAreas.Add(ca)
-
-        Dim series As New Series("StockLevels")
-        series.ChartType = SeriesChartType.Bar  ' Bar = horizontal
-        series.ChartArea = "StockArea"
-
-        ' Add your categories and values (% of stock level)
-        series.Points.AddXY("Canned Goods", 82)
-        series.Points.AddXY("Beverages", 71)
-        series.Points.AddXY("Dairy", 43)
-        series.Points.AddXY("Fresh Produce", 31)
-        series.Points.AddXY("Frozen Foods", 18)
-
-        ' Color each bar based on its value
-        For Each pt As DataPoint In series.Points
-            If pt.YValues(0) >= 50 Then
-                pt.Color = Color.FromArgb(74, 222, 128)   ' Green = healthy
-            ElseIf pt.YValues(0) >= 20 Then
-                pt.Color = Color.FromArgb(251, 191, 36)   ' Amber = low
-            Else
-                pt.Color = Color.FromArgb(248, 113, 113)   ' Red = critical
-            End If
-        Next
-
-        Chart1.Series.Add(series)
 
     End Sub
 
