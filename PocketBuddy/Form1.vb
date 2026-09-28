@@ -191,6 +191,7 @@ Public Class Form1
 
             UpdateToolStripMenuItem.Visible = True
             AddToolStripMenuItem.Visible = False
+            CancelToolStripMenuItem.Visible = True
 
         ElseIf e.ColumnIndex = 10 Then
             Dim confirm = MsgBox("Do you want to delete this good shi?", MsgBoxStyle.YesNo)
@@ -325,7 +326,7 @@ Public Class Form1
             readdata()
             clear()
             AutoNumber()
-            CreateNewAutoNumber()
+
         End If
 
         UpdateToolStripMenuItem.Visible = False
@@ -418,6 +419,7 @@ Public Class Form1
         passwordBox.Clear()
         confirmpassBox.Clear()
         userPictureBox1.Image = Nothing
+        AutoNumber()
 
         AddToolStripMenuItem.Visible = True
         UpdateToolStripMenuItem.Visible = False
