@@ -208,7 +208,6 @@ Partial Class Form1
         Me.CancelToolStripMenuItem.Name = "CancelToolStripMenuItem"
         Me.CancelToolStripMenuItem.Size = New System.Drawing.Size(88, 32)
         Me.CancelToolStripMenuItem.Text = "Cancel"
-        Me.CancelToolStripMenuItem.Visible = False
         '
         'useridBox
         '

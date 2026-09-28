@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class Dashboard
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,9 +20,10 @@ Partial Class Dashboard
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Dashboard))
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Role = New System.Windows.Forms.Label()
@@ -33,13 +34,19 @@ Partial Class Dashboard
         Me.Button1 = New System.Windows.Forms.Button()
         Me.recordStocksBTN = New System.Windows.Forms.Button()
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.brandTitle = New System.Windows.Forms.Label()
+        Me.userProfilepicbox = New System.Windows.Forms.PictureBox()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.brandLabel2 = New System.Windows.Forms.Label()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.dashboardBtn = New System.Windows.Forms.Button()
+        Me.datetodayLbl = New System.Windows.Forms.Label()
         Me.timeLbl = New System.Windows.Forms.Label()
         Me.dateTxt = New System.Windows.Forms.Label()
         Me.timeTxt = New System.Windows.Forms.Label()
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
-        Me.datetodayLbl = New System.Windows.Forms.Label()
         Me.Panel1.SuspendLayout()
+        CType(Me.userProfilepicbox, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label1
@@ -48,7 +55,7 @@ Partial Class Dashboard
         Me.Label1.BackColor = System.Drawing.Color.Transparent
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.White
-        Me.Label1.Location = New System.Drawing.Point(12, 114)
+        Me.Label1.Location = New System.Drawing.Point(153, 227)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(72, 23)
         Me.Label1.TabIndex = 0
@@ -59,7 +66,7 @@ Partial Class Dashboard
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.White
-        Me.Label2.Location = New System.Drawing.Point(12, 161)
+        Me.Label2.Location = New System.Drawing.Point(153, 274)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(60, 23)
         Me.Label2.TabIndex = 1
@@ -70,7 +77,7 @@ Partial Class Dashboard
         Me.Role.AutoSize = True
         Me.Role.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Role.ForeColor = System.Drawing.Color.White
-        Me.Role.Location = New System.Drawing.Point(91, 161)
+        Me.Role.Location = New System.Drawing.Point(232, 274)
         Me.Role.Name = "Role"
         Me.Role.Size = New System.Drawing.Size(64, 23)
         Me.Role.TabIndex = 2
@@ -81,7 +88,7 @@ Partial Class Dashboard
         Me.nameLBL.AutoSize = True
         Me.nameLBL.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.nameLBL.ForeColor = System.Drawing.Color.White
-        Me.nameLBL.Location = New System.Drawing.Point(91, 114)
+        Me.nameLBL.Location = New System.Drawing.Point(232, 227)
         Me.nameLBL.Name = "nameLBL"
         Me.nameLBL.Size = New System.Drawing.Size(68, 23)
         Me.nameLBL.TabIndex = 3
@@ -91,17 +98,17 @@ Partial Class Dashboard
         '
         Me.Display.BackColor = System.Drawing.SystemColors.ActiveBorder
         Me.Display.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Display.Location = New System.Drawing.Point(403, 0)
+        Me.Display.Location = New System.Drawing.Point(477, 0)
         Me.Display.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Display.Name = "Display"
-        Me.Display.Size = New System.Drawing.Size(1521, 1055)
+        Me.Display.Size = New System.Drawing.Size(1447, 1055)
         Me.Display.TabIndex = 4
         '
         'Button3
         '
         Me.Button3.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button3.ForeColor = System.Drawing.Color.Black
-        Me.Button3.Location = New System.Drawing.Point(35, 480)
+        Me.Button3.Location = New System.Drawing.Point(51, 719)
         Me.Button3.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(301, 42)
@@ -113,7 +120,7 @@ Partial Class Dashboard
         '
         Me.usermanagementBTN.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.usermanagementBTN.ForeColor = System.Drawing.Color.Black
-        Me.usermanagementBTN.Location = New System.Drawing.Point(35, 583)
+        Me.usermanagementBTN.Location = New System.Drawing.Point(51, 822)
         Me.usermanagementBTN.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.usermanagementBTN.Name = "usermanagementBTN"
         Me.usermanagementBTN.Size = New System.Drawing.Size(301, 42)
@@ -125,7 +132,7 @@ Partial Class Dashboard
         '
         Me.Button1.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Button1.ForeColor = System.Drawing.Color.Black
-        Me.Button1.Location = New System.Drawing.Point(35, 295)
+        Me.Button1.Location = New System.Drawing.Point(51, 534)
         Me.Button1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(301, 42)
@@ -137,7 +144,7 @@ Partial Class Dashboard
         '
         Me.recordStocksBTN.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.recordStocksBTN.ForeColor = System.Drawing.Color.Black
-        Me.recordStocksBTN.Location = New System.Drawing.Point(35, 391)
+        Me.recordStocksBTN.Location = New System.Drawing.Point(51, 630)
         Me.recordStocksBTN.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.recordStocksBTN.Name = "recordStocksBTN"
         Me.recordStocksBTN.Size = New System.Drawing.Size(301, 42)
@@ -147,8 +154,12 @@ Partial Class Dashboard
         '
         'Panel1
         '
+        Me.Panel1.Controls.Add(Me.userProfilepicbox)
+        Me.Panel1.Controls.Add(Me.Label3)
+        Me.Panel1.Controls.Add(Me.brandLabel2)
+        Me.Panel1.Controls.Add(Me.PictureBox2)
+        Me.Panel1.Controls.Add(Me.dashboardBtn)
         Me.Panel1.Controls.Add(Me.datetodayLbl)
-        Me.Panel1.Controls.Add(Me.brandTitle)
         Me.Panel1.Controls.Add(Me.timeLbl)
         Me.Panel1.Controls.Add(Me.dateTxt)
         Me.Panel1.Controls.Add(Me.Button3)
@@ -164,19 +175,76 @@ Partial Class Dashboard
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(403, 1055)
+        Me.Panel1.Size = New System.Drawing.Size(477, 1055)
         Me.Panel1.TabIndex = 5
         '
-        'brandTitle
+        'userProfilepicbox
         '
-        Me.brandTitle.AutoSize = True
-        Me.brandTitle.Font = New System.Drawing.Font("Segoe UI", 31.0!, System.Drawing.FontStyle.Bold)
-        Me.brandTitle.ForeColor = System.Drawing.Color.White
-        Me.brandTitle.Location = New System.Drawing.Point(3, 0)
-        Me.brandTitle.Name = "brandTitle"
-        Me.brandTitle.Size = New System.Drawing.Size(349, 70)
-        Me.brandTitle.TabIndex = 29
-        Me.brandTitle.Text = "PocketBuddy"
+        Me.userProfilepicbox.BackColor = System.Drawing.SystemColors.ControlLight
+        Me.userProfilepicbox.ErrorImage = Nothing
+        Me.userProfilepicbox.Location = New System.Drawing.Point(12, 227)
+        Me.userProfilepicbox.Name = "userProfilepicbox"
+        Me.userProfilepicbox.Size = New System.Drawing.Size(126, 114)
+        Me.userProfilepicbox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.userProfilepicbox.TabIndex = 36
+        Me.userProfilepicbox.TabStop = False
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Segoe UI Semibold", 16.2!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.ForeColor = System.Drawing.Color.White
+        Me.Label3.Location = New System.Drawing.Point(130, 87)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(233, 38)
+        Me.Label3.TabIndex = 35
+        Me.Label3.Text = "Inventory System"
+        '
+        'brandLabel2
+        '
+        Me.brandLabel2.AutoSize = True
+        Me.brandLabel2.Font = New System.Drawing.Font("Segoe UI", 28.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.brandLabel2.ForeColor = System.Drawing.Color.White
+        Me.brandLabel2.Location = New System.Drawing.Point(126, 35)
+        Me.brandLabel2.Name = "brandLabel2"
+        Me.brandLabel2.Size = New System.Drawing.Size(316, 62)
+        Me.brandLabel2.TabIndex = 34
+        Me.brandLabel2.Text = "PocketBuddy"
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.BackColor = System.Drawing.Color.Transparent
+        Me.PictureBox2.Image = CType(resources.GetObject("PictureBox2.Image"), System.Drawing.Image)
+        Me.PictureBox2.Location = New System.Drawing.Point(-17, 0)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(177, 160)
+        Me.PictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
+        Me.PictureBox2.TabIndex = 7
+        Me.PictureBox2.TabStop = False
+        '
+        'dashboardBtn
+        '
+        Me.dashboardBtn.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dashboardBtn.ForeColor = System.Drawing.Color.Black
+        Me.dashboardBtn.Location = New System.Drawing.Point(51, 451)
+        Me.dashboardBtn.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.dashboardBtn.Name = "dashboardBtn"
+        Me.dashboardBtn.Size = New System.Drawing.Size(301, 42)
+        Me.dashboardBtn.TabIndex = 32
+        Me.dashboardBtn.Text = "Dashboard"
+        Me.dashboardBtn.UseVisualStyleBackColor = True
+        '
+        'datetodayLbl
+        '
+        Me.datetodayLbl.AutoSize = True
+        Me.datetodayLbl.BackColor = System.Drawing.Color.Transparent
+        Me.datetodayLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.datetodayLbl.ForeColor = System.Drawing.Color.White
+        Me.datetodayLbl.Location = New System.Drawing.Point(91, 986)
+        Me.datetodayLbl.Name = "datetodayLbl"
+        Me.datetodayLbl.Size = New System.Drawing.Size(77, 23)
+        Me.datetodayLbl.TabIndex = 31
+        Me.datetodayLbl.Text = "Sept123"
         '
         'timeLbl
         '
@@ -217,18 +285,6 @@ Partial Class Dashboard
         'Timer1
         '
         '
-        'datetodayLbl
-        '
-        Me.datetodayLbl.AutoSize = True
-        Me.datetodayLbl.BackColor = System.Drawing.Color.Transparent
-        Me.datetodayLbl.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.datetodayLbl.ForeColor = System.Drawing.Color.White
-        Me.datetodayLbl.Location = New System.Drawing.Point(91, 986)
-        Me.datetodayLbl.Name = "datetodayLbl"
-        Me.datetodayLbl.Size = New System.Drawing.Size(77, 23)
-        Me.datetodayLbl.TabIndex = 31
-        Me.datetodayLbl.Text = "Sept123"
-        '
         'Dashboard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
@@ -243,6 +299,8 @@ Partial Class Dashboard
         Me.Text = "Dashboard"
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
+        CType(Me.userProfilepicbox, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -261,7 +319,11 @@ Partial Class Dashboard
     Friend WithEvents dateTxt As Label
     Friend WithEvents timeTxt As Label
     Friend WithEvents Timer1 As Timer
-    Friend WithEvents brandTitle As Label
     Friend WithEvents dateLbl As Label
     Friend WithEvents datetodayLbl As Label
+    Friend WithEvents dashboardBtn As Button
+    Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents Label3 As Label
+    Friend WithEvents brandLabel2 As Label
+    Friend WithEvents userProfilepicbox As PictureBox
 End Class

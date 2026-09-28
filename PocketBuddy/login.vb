@@ -20,6 +20,7 @@ Public Class login
     End Sub
 
     Private Sub loginBTN_Click(sender As Object, e As EventArgs) Handles loginBTN.Click
+        Dim img() As Byte
         If usernameBox.Text = "" Then
             MsgBox("Username must be filled", MsgBoxStyle.Critical)
 
@@ -32,6 +33,16 @@ Public Class login
             While dr.Read
                 Dashboard.nameLBL.Text = dr("FirstName") + " " + dr("LastName")
                 Dashboard.Role.Text = dr("Role")
+                If IsDBNull(dr("Userimage")) Then
+                    Dashboard.userProfilepicbox.Image = Nothing
+                Else
+                    img = dr("Userimage")
+                    Dim ms As New MemoryStream(img)
+                    Dashboard.userProfilepicbox.Image = Image.FromStream(ms)
+                End If
+
+
+
 
             End While
 

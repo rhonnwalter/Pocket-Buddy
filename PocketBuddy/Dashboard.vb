@@ -45,4 +45,14 @@
     Private Sub Dashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Timer1.Start()
     End Sub
+
+
+
+    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
+
+    End Sub
+
+    Private Sub nameLBL_Click(sender As Object, e As EventArgs) Handles nameLBL.Click
+
+    End Sub
 End Class
