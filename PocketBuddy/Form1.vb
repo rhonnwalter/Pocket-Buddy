@@ -13,48 +13,43 @@ Public Class Form1
         connect()
         readdata()
         Roles()
+
         AutoNumber()
     End Sub
 
 
     Sub AutoNumber()
-        Dim number As String
-        query = "SELECT Max(NewNumber) FROM AutoNumber where pfx = @pfx"
-        cmd = New SqlClient.SqlCommand(query, sqlconn)
-        With cmd
-            .Parameters.AddWithValue("@Pfx", "EMP")
-            If IsDBNull(cmd.ExecuteScalar) Then
+        Try
+            If sqlconn.State <> ConnectionState.Open Then sqlconn.Open()
+
+            Dim result As Object = GetMaxNumber()
+
+            If result Is Nothing OrElse IsDBNull(result) OrElse result.ToString() = "" Then
                 CreateNewAutoNumber()
-                Dim number1 As String
-                query = "SELECT Max(NewNumber) FROM AutoNumber where pfx = @pfx"
-                cmd = New SqlClient.SqlCommand(query, sqlconn)
-                With cmd
-                    .Parameters.AddWithValue("@pfx", "EMP")
-                    number1 = Convert.ToString(cmd.ExecuteScalar)
-                    useridBox.Text = number1
-                End With
-                cmd.ExecuteNonQuery()
-                cmd.Dispose()
-            Else
-                number = Convert.ToString(cmd.ExecuteScalar)
-                useridBox.Text = number
+                result = GetMaxNumber()
             End If
-        End With
-        cmd.ExecuteNonQuery()
-        cmd.Dispose()
+
+            useridBox.Text = Convert.ToString(result)
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
     End Sub
+
+    Function GetMaxNumber() As Object
+        Using cmd As New SqlCommand("SELECT MAX(NewNumber) FROM AutoNumber WHERE pfx = @pfx", sqlconn)
+            cmd.Parameters.AddWithValue("@pfx", "EMP")
+            Return cmd.ExecuteScalar()
+        End Using
+    End Function
 
     Sub CreateNewAutoNumber()
         Try
-            Dim cmd As New SqlCommand
-            With cmd
-                .Connection = sqlconn
-                .CommandText = "SP_AutoNumber"
-                .CommandType = CommandType.StoredProcedure
-                .Parameters.AddWithValue("@pfx", "EMP")
-            End With
-            cmd.ExecuteScalar()
-            cmd.Dispose()
+            If sqlconn.State <> ConnectionState.Open Then sqlconn.Open()
+            Using cmd As New SqlCommand("SP_AutoNumber", sqlconn)
+                cmd.CommandType = CommandType.StoredProcedure
+                cmd.Parameters.AddWithValue("@pfx", "EMP")
+                cmd.ExecuteNonQuery()
+            End Using
         Catch ex As Exception
             MsgBox(ex.Message)
         End Try
@@ -409,7 +404,6 @@ Public Class Form1
     End Sub
 
     Private Sub CancelToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CancelToolStripMenuItem.Click
-        useridBox.Clear()
         firstnameBox.Clear()
         middlenameBox.Clear()
         lastnameBox.Clear()
@@ -419,10 +413,34 @@ Public Class Form1
         passwordBox.Clear()
         confirmpassBox.Clear()
         userPictureBox1.Image = Nothing
+
+        useridBox.ReadOnly = False
+        useridBox.Clear()
         AutoNumber()
+        useridBox.ReadOnly = True
+        MsgBox("UserID after AutoNumber: " & useridBox.Text)
+        useridBox.ReadOnly = True
 
         AddToolStripMenuItem.Visible = True
         UpdateToolStripMenuItem.Visible = False
         CancelToolStripMenuItem.Visible = False
     End Sub
+
+    Private Sub TestToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles TestToolStripMenuItem.Click
+
+        Try
+            Dim localConn As New SqlClient.SqlConnection(sqlconn.ConnectionString)
+            localConn.Open()
+
+            Dim localCmd As New SqlClient.SqlCommand("SELECT Max(NewNumber) FROM AutoNumber WHERE pfx = 'EMP'", localConn)
+            Dim result = localCmd.ExecuteScalar()
+
+            MsgBox("Result: " & Convert.ToString(result))
+
+            localConn.Close()
+        Catch ex As Exception
+            MsgBox("ERROR: " & ex.Message)
+        End Try
+    End Sub
+
 End Class
