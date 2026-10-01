@@ -19,19 +19,21 @@ Public Class Dashboard
     End Sub
 
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
 
-    End Sub
 
     Private Sub recordStocksBTN_Click(sender As Object, e As EventArgs) Handles recordStocksBTN.Click
-
+        Display.Controls.Clear()
+        RecordStocks.RefreshMovements()
+        RecordStocks.TopLevel = False
+        RecordStocks.FormBorderStyle = FormBorderStyle.None
+        RecordStocks.Dock = DockStyle.Fill
+        Display.Controls.Add(RecordStocks)
+        RecordStocks.Show()
     End Sub
 
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
 
     End Sub
-
-
 
     Private Sub Role_Click(sender As Object, e As EventArgs) Handles Role.Click
 
@@ -46,6 +48,12 @@ Public Class Dashboard
     Private Sub Dashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Timer1.Start()
 
+        Display.Controls.Clear()
+        DashboardCharts.TopLevel = False
+        DashboardCharts.FormBorderStyle = FormBorderStyle.None
+        DashboardCharts.Dock = DockStyle.Fill
+        Display.Controls.Add(DashboardCharts)
+        DashboardCharts.Show()
 
     End Sub
 
@@ -64,4 +72,40 @@ Public Class Dashboard
     End Sub
 
 
+    Private Sub Display_Paint(sender As Object, e As PaintEventArgs) Handles Display.Paint
+
+    End Sub
+
+    Private Sub Panel1_Paint(sender As Object, e As PaintEventArgs) Handles Panel1.Paint
+
+    End Sub
+
+    Private Sub dashboardBtn_Click(sender As Object, e As EventArgs) Handles dashboardBtn.Click
+        Display.Controls.Clear()
+        DashboardCharts.RefreshDashboard()
+        DashboardCharts.TopLevel = False
+        DashboardCharts.FormBorderStyle = FormBorderStyle.None
+        DashboardCharts.Dock = DockStyle.Fill
+        Display.Controls.Add(DashboardCharts)
+        DashboardCharts.Show()
+    End Sub
+
+    Private Sub InventoryManagementBtn_Click(sender As Object, e As EventArgs) Handles InventoryManagementBtn.Click
+        Display.Controls.Clear()
+        InventoryManagement.TopLevel = False
+        InventoryManagement.FormBorderStyle = FormBorderStyle.None
+        InventoryManagement.Dock = DockStyle.Fill
+        Display.Controls.Add(InventoryManagement)
+        InventoryManagement.Show()
+    End Sub
+
+    Private Sub StockInformationBtn_Click(sender As Object, e As EventArgs) Handles StockInformationBtn.Click
+        Display.Controls.Clear()
+        StockInformation.RefreshInformation()
+        StockInformation.TopLevel = False
+        StockInformation.FormBorderStyle = FormBorderStyle.None
+        StockInformation.Dock = DockStyle.Fill
+        Display.Controls.Add(StockInformation)
+        StockInformation.Show()
+    End Sub
 End Class

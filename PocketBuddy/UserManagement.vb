@@ -1,11 +1,12 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Diagnostics.Eventing.Reader
 Imports System.IO
+Imports System.Drawing
 Imports System.Windows.Forms.DataVisualization.Charting
 Public Class Form1
 
 
-    Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+    Private Sub UserMangement_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         UpdateToolStripMenuItem.Visible = False
         AddToolStripMenuItem.Visible = True
         CancelToolStripMenuItem.Visible = False
@@ -15,15 +16,27 @@ Public Class Form1
         readdata()
         loadchart()
         Roles()
-
+        filterRoles()
+        rowheight()
         AutoNumber()
     End Sub
 
+    Sub rowheight()
+        For i = 0 To usermanagementGrid.Rows.Count - 1
+            usermanagementGrid.Rows(i).Height = 100
+        Next
+    End Sub
+
     Sub loadchart()
+
         chtUsers.Series.Clear()
         chtUsers.Titles.Clear()
         chtUsers.Legends.Clear()
         chtUsers.Titles.Add("Users per role")
+
+        With chtUsers.ChartAreas(0)
+            .AxisX.MajorGrid.Enabled = False
+        End With
 
         Dim s As New Series("Users")
         s.ChartType = SeriesChartType.Column
@@ -39,9 +52,17 @@ Public Class Form1
         cmd.Dispose()
 
         chtUsers.Series.Add(s)
-
     End Sub
 
+    Sub filterRoles()
+        filterRolesCBX.Items.Clear()
+        With filterRolesCBX.Items
+            .Add("Staff")
+            .Add("Admin")
+            .Add("All")
+        End With
+        filterRolesCBX.SelectedIndex = 0
+    End Sub
 
 
 
@@ -83,9 +104,9 @@ Public Class Form1
     End Sub
 
 
-    Sub viewImage()
+    Sub viewimage()
         Dim img() As Byte
-        query = "Select * from USER_INFORMATION where UserId = '" & useridBox.Text & "'"
+        query = "Select * from User_Information where UserID ='" & useridBox.Text & "'"
         cmd = New SqlClient.SqlCommand(query, sqlconn)
         dr = cmd.ExecuteReader
 
@@ -97,17 +118,20 @@ Public Class Form1
                 Dim ms As New MemoryStream(img)
                 userPictureBox1.Image = Image.FromStream(ms)
             End If
-
-
-
         End While
         dr.Close()
         cmd.Dispose()
-
     End Sub
+
+
+
     Sub adddata()
         Dim ms As New MemoryStream
-        userPictureBox1.Image.Save(ms, userPictureBox1.Image.RawFormat)
+
+        If userPictureBox1.Image IsNot Nothing Then
+            userPictureBox1.Image.Save(ms, userPictureBox1.Image.RawFormat)
+        End If
+
 
         query = "Insert into USER_INFORMATION (UserID,FirstName,MiddleName,LastName,Age,Role,Username,Password,Userimage)
             values (@UserID,@FirstName,@MiddleName,@LastName,@Age,@Role,@Username,@Password,@Userimage)"
@@ -121,7 +145,14 @@ Public Class Form1
             .AddWithValue("@Role", roleComboBox.Text)
             .AddWithValue("@Username", usernameBox.Text)
             .AddWithValue("@Password", passwordBox.Text)
-            .AddWithValue("@Userimage", ms.ToArray())
+
+            If userPictureBox1.Image Is Nothing Then
+                .Add("@Userimage", SqlDbType.Image).Value = DBNull.Value
+            Else
+                .Add("@Userimage", SqlDbType.Image).Value = ms.ToArray()
+            End If
+
+
 
         End With
         cmd.ExecuteNonQuery()
@@ -132,6 +163,7 @@ Public Class Form1
 
     Sub updatedata()
         Dim ms As New MemoryStream
+        userPictureBox1.Image.Save(ms, userPictureBox1.Image.RawFormat)
         query = "Update USER_INFORMATION Set FirstName = @FirstName, MiddleName = @MiddleName, LastName = @Lastname, Age = @Age, Role = @Role,
                   Username = @Username, Password = @Password, Userimage = @Userimage Where UserID = '" & useridBox.Text & "' "
         cmd = New SqlClient.SqlCommand(query, sqlconn)
@@ -167,7 +199,7 @@ Public Class Form1
         query = "Select * from USER_INFORMATION " &
             "WHERE (FirstName LIKE @s OR MiddleName LIKE @s OR LastName LIKE @s OR Username LIKE @s)"
 
-        If cboFilterRole.Text <> "" AndAlso cboFilterRole.Text <> "All" Then
+        If filterRolesCBX.Text <> "" AndAlso filterRolesCBX.Text <> "All" Then
             query &= " AND Role = @role"
         End If
 
@@ -175,8 +207,8 @@ Public Class Form1
 
         cmd = New SqlClient.SqlCommand(query, sqlconn)
         cmd.Parameters.AddWithValue("@s", "%" & txtSearch.Text.Trim() & "%")
-        If cboFilterRole.Text <> "" AndAlso cboFilterRole.Text <> "All" Then
-            cmd.Parameters.AddWithValue("@role", cboFilterRole.Text)
+        If filterRolesCBX.Text <> "" AndAlso filterRolesCBX.Text <> "All" Then
+            cmd.Parameters.AddWithValue("@role", filterRolesCBX.Text)
         End If
 
         dr = cmd.ExecuteReader
@@ -238,7 +270,9 @@ Public Class Form1
                 deletedata(usermanagementGrid.Item(0, i).Value)
                 readdata()
             End If
+
         End If
+        rowheight()
     End Sub
 
     Private Sub AddToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles AddToolStripMenuItem.Click
@@ -437,8 +471,9 @@ Public Class Form1
     End Sub
 
     Private Sub userPictureBox1_Click(sender As Object, e As EventArgs) Handles userPictureBox1.Click
+
         OpenFileDialog1.FileName = ""
-        OpenFileDialog1.Filter = "Image Files (*.jpg,*.png)|*.jpg,*.png"
+        OpenFileDialog1.Filter = "Image Files (*.jpg,*.png)|*.jpg;*.png"
 
         If OpenFileDialog1.ShowDialog = Windows.Forms.DialogResult.OK Then
             userPictureBox1.Image = Image.FromFile(OpenFileDialog1.FileName)
@@ -469,21 +504,20 @@ Public Class Form1
         CancelToolStripMenuItem.Visible = False
     End Sub
 
-    Private Sub TestToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles TestToolStripMenuItem.Click
 
-        Try
-            Dim localConn As New SqlClient.SqlConnection(sqlconn.ConnectionString)
-            localConn.Open()
+    Private Sub chtUsers_Click(sender As Object, e As EventArgs) Handles chtUsers.Click
 
-            Dim localCmd As New SqlClient.SqlCommand("SELECT Max(NewNumber) FROM AutoNumber WHERE pfx = 'EMP'", localConn)
-            Dim result = localCmd.ExecuteScalar()
-
-            MsgBox("Result: " & Convert.ToString(result))
-
-            localConn.Close()
-        Catch ex As Exception
-            MsgBox("ERROR: " & ex.Message)
-        End Try
     End Sub
+
+    Private Sub cboFilterRole_TextChanged(sender As Object, e As EventArgs)
+
+    End Sub
+
+    Private Sub filterRolesCBX_SelectedIndexChanged(sender As Object, e As EventArgs) Handles filterRolesCBX.SelectedIndexChanged
+        readdata()
+    End Sub
+
+
+
 
 End Class

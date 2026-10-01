@@ -40,10 +40,6 @@ Public Class login
                     Dim ms As New MemoryStream(img)
                     Dashboard.userProfilepicbox.Image = Image.FromStream(ms)
                 End If
-
-
-
-
             End While
 
         End If

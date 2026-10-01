@@ -34,7 +34,7 @@ Partial Class Form1
         Me.Column6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Column8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Column10 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Column10 = New System.Windows.Forms.DataGridViewImageColumn()
         Me.Column9 = New System.Windows.Forms.DataGridViewButtonColumn()
         Me.Delete = New System.Windows.Forms.DataGridViewButtonColumn()
         Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
@@ -42,7 +42,6 @@ Partial Class Form1
         Me.UpdateToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ClearToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.CancelToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.TestToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.useridBox = New System.Windows.Forms.TextBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.firstnameBox = New System.Windows.Forms.TextBox()
@@ -65,10 +64,10 @@ Partial Class Form1
         Me.Label10 = New System.Windows.Forms.Label()
         Me.userPictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.chtUsers = New System.Windows.Forms.DataVisualization.Charting.Chart()
-        Me.cboFilterRole = New System.Windows.Forms.TextBox()
+        Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.txtSearch = New System.Windows.Forms.TextBox()
+        Me.filterRolesCBX = New System.Windows.Forms.ComboBox()
         CType(Me.usermanagementGrid, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.MenuStrip1.SuspendLayout()
         Me.Panel1.SuspendLayout()
@@ -97,6 +96,7 @@ Partial Class Form1
         '
         'Column1
         '
+        Me.Column1.FillWeight = 40.29413!
         Me.Column1.HeaderText = "User ID"
         Me.Column1.MinimumWidth = 6
         Me.Column1.Name = "Column1"
@@ -104,6 +104,7 @@ Partial Class Form1
         '
         'Column2
         '
+        Me.Column2.FillWeight = 35.29413!
         Me.Column2.HeaderText = "First Name"
         Me.Column2.MinimumWidth = 6
         Me.Column2.Name = "Column2"
@@ -111,6 +112,7 @@ Partial Class Form1
         '
         'Column3
         '
+        Me.Column3.FillWeight = 35.29413!
         Me.Column3.HeaderText = "Middle Name"
         Me.Column3.MinimumWidth = 6
         Me.Column3.Name = "Column3"
@@ -118,6 +120,7 @@ Partial Class Form1
         '
         'Column4
         '
+        Me.Column4.FillWeight = 35.29413!
         Me.Column4.HeaderText = "Last Name"
         Me.Column4.MinimumWidth = 6
         Me.Column4.Name = "Column4"
@@ -125,6 +128,7 @@ Partial Class Form1
         '
         'Column5
         '
+        Me.Column5.FillWeight = 35.29413!
         Me.Column5.HeaderText = "Age"
         Me.Column5.MinimumWidth = 6
         Me.Column5.Name = "Column5"
@@ -132,6 +136,7 @@ Partial Class Form1
         '
         'Column6
         '
+        Me.Column6.FillWeight = 35.29413!
         Me.Column6.HeaderText = "Role"
         Me.Column6.MinimumWidth = 6
         Me.Column6.Name = "Column6"
@@ -139,6 +144,7 @@ Partial Class Form1
         '
         'Column7
         '
+        Me.Column7.FillWeight = 35.29413!
         Me.Column7.HeaderText = "Username"
         Me.Column7.MinimumWidth = 6
         Me.Column7.Name = "Column7"
@@ -146,6 +152,7 @@ Partial Class Form1
         '
         'Column8
         '
+        Me.Column8.FillWeight = 35.29413!
         Me.Column8.HeaderText = "Password"
         Me.Column8.MinimumWidth = 6
         Me.Column8.Name = "Column8"
@@ -153,13 +160,18 @@ Partial Class Form1
         '
         'Column10
         '
+        Me.Column10.FillWeight = 35.29413!
         Me.Column10.HeaderText = "User Image"
+        Me.Column10.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Stretch
         Me.Column10.MinimumWidth = 6
         Me.Column10.Name = "Column10"
         Me.Column10.ReadOnly = True
+        Me.Column10.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Column10.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
         '
         'Column9
         '
+        Me.Column9.FillWeight = 35.29413!
         Me.Column9.HeaderText = "Edit"
         Me.Column9.MinimumWidth = 6
         Me.Column9.Name = "Column9"
@@ -169,6 +181,7 @@ Partial Class Form1
         '
         'Delete
         '
+        Me.Delete.FillWeight = 35.29413!
         Me.Delete.HeaderText = "Delete"
         Me.Delete.MinimumWidth = 6
         Me.Delete.Name = "Delete"
@@ -178,10 +191,10 @@ Partial Class Form1
         '
         'MenuStrip1
         '
-        Me.MenuStrip1.BackColor = System.Drawing.Color.FromArgb(CType(CType(20, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(55, Byte), Integer))
+        Me.MenuStrip1.BackColor = System.Drawing.SystemColors.InactiveCaption
         Me.MenuStrip1.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.MenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
-        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddToolStripMenuItem, Me.UpdateToolStripMenuItem, Me.ClearToolStripMenuItem, Me.CancelToolStripMenuItem, Me.TestToolStripMenuItem})
+        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddToolStripMenuItem, Me.UpdateToolStripMenuItem, Me.ClearToolStripMenuItem, Me.CancelToolStripMenuItem})
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
         Me.MenuStrip1.Padding = New System.Windows.Forms.Padding(5, 2, 0, 2)
@@ -216,12 +229,6 @@ Partial Class Form1
         Me.CancelToolStripMenuItem.Name = "CancelToolStripMenuItem"
         Me.CancelToolStripMenuItem.Size = New System.Drawing.Size(88, 32)
         Me.CancelToolStripMenuItem.Text = "Cancel"
-        '
-        'TestToolStripMenuItem
-        '
-        Me.TestToolStripMenuItem.Name = "TestToolStripMenuItem"
-        Me.TestToolStripMenuItem.Size = New System.Drawing.Size(64, 32)
-        Me.TestToolStripMenuItem.Text = "Test"
         '
         'useridBox
         '
@@ -276,7 +283,7 @@ Partial Class Form1
         'lastnameBox
         '
         Me.lastnameBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lastnameBox.Location = New System.Drawing.Point(27, 536)
+        Me.lastnameBox.Location = New System.Drawing.Point(27, 537)
         Me.lastnameBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.lastnameBox.Name = "lastnameBox"
         Me.lastnameBox.Size = New System.Drawing.Size(184, 30)
@@ -294,7 +301,7 @@ Partial Class Form1
         'usernameBox
         '
         Me.usernameBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.usernameBox.Location = New System.Drawing.Point(26, 759)
+        Me.usernameBox.Location = New System.Drawing.Point(27, 759)
         Me.usernameBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.usernameBox.Name = "usernameBox"
         Me.usernameBox.Size = New System.Drawing.Size(184, 30)
@@ -303,7 +310,7 @@ Partial Class Form1
         'passwordBox
         '
         Me.passwordBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.passwordBox.Location = New System.Drawing.Point(26, 828)
+        Me.passwordBox.Location = New System.Drawing.Point(27, 828)
         Me.passwordBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.passwordBox.Name = "passwordBox"
         Me.passwordBox.Size = New System.Drawing.Size(184, 30)
@@ -336,7 +343,7 @@ Partial Class Form1
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.SystemColors.Desktop
-        Me.Label5.Location = New System.Drawing.Point(24, 573)
+        Me.Label5.Location = New System.Drawing.Point(24, 574)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(42, 23)
         Me.Label5.TabIndex = 14
@@ -381,7 +388,7 @@ Partial Class Form1
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.SystemColors.Desktop
-        Me.Label8.Location = New System.Drawing.Point(23, 803)
+        Me.Label8.Location = New System.Drawing.Point(23, 802)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(85, 23)
         Me.Label8.TabIndex = 17
@@ -401,7 +408,7 @@ Partial Class Form1
         'confirmpassBox
         '
         Me.confirmpassBox.Font = New System.Drawing.Font("Segoe UI Semibold", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.confirmpassBox.Location = New System.Drawing.Point(26, 903)
+        Me.confirmpassBox.Location = New System.Drawing.Point(27, 903)
         Me.confirmpassBox.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.confirmpassBox.Name = "confirmpassBox"
         Me.confirmpassBox.Size = New System.Drawing.Size(184, 30)
@@ -432,6 +439,7 @@ Partial Class Form1
         Me.Panel1.Controls.Add(Me.passwordBox)
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Left
         Me.Panel1.Location = New System.Drawing.Point(0, 36)
+        Me.Panel1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(280, 972)
         Me.Panel1.TabIndex = 21
@@ -441,7 +449,7 @@ Partial Class Form1
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.Color.Black
-        Me.Label10.Location = New System.Drawing.Point(24, 29)
+        Me.Label10.Location = New System.Drawing.Point(24, 30)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(100, 23)
         Me.Label10.TabIndex = 22
@@ -451,7 +459,8 @@ Partial Class Form1
         '
         Me.userPictureBox1.BackColor = System.Drawing.SystemColors.ControlLight
         Me.userPictureBox1.ErrorImage = Nothing
-        Me.userPictureBox1.Location = New System.Drawing.Point(26, 79)
+        Me.userPictureBox1.Location = New System.Drawing.Point(27, 79)
+        Me.userPictureBox1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.userPictureBox1.Name = "userPictureBox1"
         Me.userPictureBox1.Size = New System.Drawing.Size(209, 191)
         Me.userPictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
@@ -465,43 +474,52 @@ Partial Class Form1
         Me.Panel2.Controls.Add(Me.usermanagementGrid)
         Me.Panel2.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel2.Location = New System.Drawing.Point(280, 36)
+        Me.Panel2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(1493, 972)
         Me.Panel2.TabIndex = 22
+        '
+        'chtUsers
+        '
+        Me.chtUsers.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Dash
+        ChartArea1.Name = "ChartArea1"
+        Me.chtUsers.ChartAreas.Add(ChartArea1)
+        Legend1.Name = "Legend1"
+        Me.chtUsers.Legends.Add(Legend1)
+        Me.chtUsers.Location = New System.Drawing.Point(29, 652)
+        Me.chtUsers.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.chtUsers.Name = "chtUsers"
+        Me.chtUsers.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.SeaGreen
+        Me.chtUsers.RightToLeft = System.Windows.Forms.RightToLeft.No
+        Series1.ChartArea = "ChartArea1"
+        Series1.Legend = "Legend1"
+        Series1.Name = "Series1"
+        Me.chtUsers.Series.Add(Series1)
+        Me.chtUsers.Size = New System.Drawing.Size(571, 262)
+        Me.chtUsers.TabIndex = 23
+        Me.chtUsers.Text = "Chart1"
         '
         'OpenFileDialog1
         '
         Me.OpenFileDialog1.FileName = "OpenFileDialog1"
         '
-        'chtUsers
-        '
-        ChartArea1.Name = "ChartArea1"
-        Me.chtUsers.ChartAreas.Add(ChartArea1)
-        Legend1.Name = "Legend1"
-        Me.chtUsers.Legends.Add(Legend1)
-        Me.chtUsers.Location = New System.Drawing.Point(106, 629)
-        Me.chtUsers.Name = "chtUsers"
-        Series1.ChartArea = "ChartArea1"
-        Series1.Legend = "Legend1"
-        Series1.Name = "Series1"
-        Me.chtUsers.Series.Add(Series1)
-        Me.chtUsers.Size = New System.Drawing.Size(877, 229)
-        Me.chtUsers.TabIndex = 23
-        Me.chtUsers.Text = "Chart1"
-        '
-        'cboFilterRole
-        '
-        Me.cboFilterRole.Location = New System.Drawing.Point(430, 8)
-        Me.cboFilterRole.Name = "cboFilterRole"
-        Me.cboFilterRole.Size = New System.Drawing.Size(100, 22)
-        Me.cboFilterRole.TabIndex = 23
-        '
         'txtSearch
         '
-        Me.txtSearch.Location = New System.Drawing.Point(604, 8)
+        Me.txtSearch.Location = New System.Drawing.Point(604, 7)
+        Me.txtSearch.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtSearch.Name = "txtSearch"
         Me.txtSearch.Size = New System.Drawing.Size(100, 22)
         Me.txtSearch.TabIndex = 24
+        '
+        'filterRolesCBX
+        '
+        Me.filterRolesCBX.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.filterRolesCBX.FormattingEnabled = True
+        Me.filterRolesCBX.Location = New System.Drawing.Point(443, 6)
+        Me.filterRolesCBX.Margin = New System.Windows.Forms.Padding(4)
+        Me.filterRolesCBX.Name = "filterRolesCBX"
+        Me.filterRolesCBX.Size = New System.Drawing.Size(111, 24)
+        Me.filterRolesCBX.TabIndex = 25
         '
         'Form1
         '
@@ -510,8 +528,8 @@ Partial Class Form1
         Me.BackColor = System.Drawing.Color.DimGray
         Me.ClientSize = New System.Drawing.Size(1773, 1008)
         Me.ControlBox = False
+        Me.Controls.Add(Me.filterRolesCBX)
         Me.Controls.Add(Me.txtSearch)
-        Me.Controls.Add(Me.cboFilterRole)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.MenuStrip1)
@@ -560,6 +578,12 @@ Partial Class Form1
     Friend WithEvents Panel2 As Panel
     Friend WithEvents Panel1 As Panel
     Friend WithEvents userPictureBox1 As PictureBox
+    Friend WithEvents Label10 As Label
+    Friend WithEvents OpenFileDialog1 As OpenFileDialog
+    Friend WithEvents CancelToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents chtUsers As DataVisualization.Charting.Chart
+    Friend WithEvents txtSearch As TextBox
+    Friend WithEvents filterRolesCBX As ComboBox
     Friend WithEvents Column1 As DataGridViewTextBoxColumn
     Friend WithEvents Column2 As DataGridViewTextBoxColumn
     Friend WithEvents Column3 As DataGridViewTextBoxColumn
@@ -568,14 +592,7 @@ Partial Class Form1
     Friend WithEvents Column6 As DataGridViewTextBoxColumn
     Friend WithEvents Column7 As DataGridViewTextBoxColumn
     Friend WithEvents Column8 As DataGridViewTextBoxColumn
-    Friend WithEvents Column10 As DataGridViewTextBoxColumn
+    Friend WithEvents Column10 As DataGridViewImageColumn
     Friend WithEvents Column9 As DataGridViewButtonColumn
     Friend WithEvents Delete As DataGridViewButtonColumn
-    Friend WithEvents Label10 As Label
-    Friend WithEvents OpenFileDialog1 As OpenFileDialog
-    Friend WithEvents CancelToolStripMenuItem As ToolStripMenuItem
-    Friend WithEvents TestToolStripMenuItem As ToolStripMenuItem
-    Friend WithEvents chtUsers As DataVisualization.Charting.Chart
-    Friend WithEvents cboFilterRole As TextBox
-    Friend WithEvents txtSearch As TextBox
 End Class

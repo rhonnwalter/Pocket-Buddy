@@ -37,4 +37,4 @@ SELECT TOP (1000) [UserID]
 
   select * from Grocery_Category
 
-
+  select * from USER_INFORMATION

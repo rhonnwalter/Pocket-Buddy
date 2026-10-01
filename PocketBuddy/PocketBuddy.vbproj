@@ -74,16 +74,42 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ApplicationEvents.vb" />
     <Compile Include="Dashboard.Designer.vb">
       <DependentUpon>Dashboard.vb</DependentUpon>
     </Compile>
     <Compile Include="Dashboard.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.vb">
-      <DependentUpon>Form1.vb</DependentUpon>
+    <Compile Include="StockMovement.vb" />
+    <Compile Include="RecordStocks.Designer.vb">
+      <DependentUpon>RecordStocks.vb</DependentUpon>
     </Compile>
-    <Compile Include="Form1.vb">
+    <Compile Include="RecordStocks.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StockInformation.Designer.vb">
+      <DependentUpon>StockInformation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="StockInformation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DashboardCharts.Designer.vb">
+      <DependentUpon>DashboardCharts.vb</DependentUpon>
+    </Compile>
+    <Compile Include="DashboardCharts.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InventoryManagement.Designer.vb">
+      <DependentUpon>InventoryManagement.vb</DependentUpon>
+    </Compile>
+    <Compile Include="InventoryManagement.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserManagement.Designer.vb">
+      <DependentUpon>UserManagement.vb</DependentUpon>
+    </Compile>
+    <Compile Include="UserManagement.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="login.vb">
@@ -112,11 +138,23 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="RecordStocks.resx">
+      <DependentUpon>RecordStocks.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StockInformation.resx">
+      <DependentUpon>StockInformation.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.vb</DependentUpon>
+    <EmbeddedResource Include="DashboardCharts.resx">
+      <DependentUpon>DashboardCharts.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InventoryManagement.resx">
+      <DependentUpon>InventoryManagement.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserManagement.resx">
+      <DependentUpon>UserManagement.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="login.resx">
       <DependentUpon>login.vb</DependentUpon>
