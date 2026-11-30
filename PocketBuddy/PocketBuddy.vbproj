@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -53,6 +53,7 @@
     <Reference Include="System.Deployment" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -73,16 +74,59 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ApplicationEvents.vb" />
+    <Compile Include="ArchiveItems.Designer.vb">
+      <DependentUpon>ArchiveItems.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ArchiveItems.vb" />
     <Compile Include="Dashboard.Designer.vb">
       <DependentUpon>Dashboard.vb</DependentUpon>
     </Compile>
     <Compile Include="Dashboard.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.vb">
-      <DependentUpon>Form1.vb</DependentUpon>
+    <Compile Include="Generate Reports.Designer.vb">
+      <DependentUpon>Generate Reports.vb</DependentUpon>
     </Compile>
-    <Compile Include="Form1.vb">
+    <Compile Include="Generate Reports.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PinForm.Designer.vb">
+      <DependentUpon>PinForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PinForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Session.vb" />
+    <Compile Include="StockMovement.vb" />
+    <Compile Include="RecordStocks.Designer.vb">
+      <DependentUpon>RecordStocks.vb</DependentUpon>
+    </Compile>
+    <Compile Include="RecordStocks.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StockInformation.Designer.vb">
+      <DependentUpon>StockInformation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="StockInformation.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DashboardCharts.Designer.vb">
+      <DependentUpon>DashboardCharts.vb</DependentUpon>
+    </Compile>
+    <Compile Include="DashboardCharts.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InventoryManagement.Designer.vb">
+      <DependentUpon>InventoryManagement.vb</DependentUpon>
+    </Compile>
+    <Compile Include="InventoryManagement.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserManagement.Designer.vb">
+      <DependentUpon>UserManagement.vb</DependentUpon>
+    </Compile>
+    <Compile Include="UserManagement.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="login.vb">
@@ -109,13 +153,36 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="Theme.vb" />
+    <Compile Include="UserSession.vb" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="ArchiveItems.resx">
+      <DependentUpon>ArchiveItems.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Generate Reports.resx">
+      <DependentUpon>Generate Reports.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PinForm.resx">
+      <DependentUpon>PinForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RecordStocks.resx">
+      <DependentUpon>RecordStocks.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StockInformation.resx">
+      <DependentUpon>StockInformation.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.vb</DependentUpon>
+    <EmbeddedResource Include="DashboardCharts.resx">
+      <DependentUpon>DashboardCharts.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InventoryManagement.resx">
+      <DependentUpon>InventoryManagement.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserManagement.resx">
+      <DependentUpon>UserManagement.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="login.resx">
       <DependentUpon>login.vb</DependentUpon>

@@ -32,7 +32,7 @@ Namespace My
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _
         Protected Overrides Sub OnCreateMainForm()
-            Me.MainForm = Global.PocketBuddy.Dashboard
+            Me.MainForm = Global.PocketBuddy.login
         End Sub
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _

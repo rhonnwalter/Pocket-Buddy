@@ -1,6 +1,7 @@
 ﻿Imports System.IO
 Public Class login
-    Dim matcheddata As Boolean = False
+    Public matcheddata As Boolean = False
+    Dim isAdmin As Boolean = False
     Dim attempt As Integer = 0
 
 
@@ -20,6 +21,7 @@ Public Class login
     End Sub
 
     Private Sub loginBTN_Click(sender As Object, e As EventArgs) Handles loginBTN.Click
+        Dim img() As Byte
         If usernameBox.Text = "" Then
             MsgBox("Username must be filled", MsgBoxStyle.Critical)
 
@@ -32,7 +34,17 @@ Public Class login
             While dr.Read
                 Dashboard.nameLBL.Text = dr("FirstName") + " " + dr("LastName")
                 Dashboard.Role.Text = dr("Role")
+                UserSession.UserID = dr("UserID").ToString()
+                UserSession.FullName = dr("FirstName").ToString() + " " + dr("LastName").ToString()
+                UserSession.Role = dr("Role").ToString()
 
+                If IsDBNull(dr("Userimage")) Then
+                    Dashboard.userProfilepicbox.Image = Nothing
+                Else
+                    img = dr("Userimage")
+                    Dim ms As New MemoryStream(img)
+                    Dashboard.userProfilepicbox.Image = Image.FromStream(ms)
+                End If
             End While
 
         End If
@@ -45,7 +57,13 @@ Public Class login
         If matcheddata Then
             MsgBox("Welcome you are logged in", MsgBoxStyle.Information)
             Me.Hide()
+            isAdmin = UserSession.Role.Equals("Admin", StringComparison.OrdinalIgnoreCase)
+            Dashboard.GenerateReportBTN.Visible = isAdmin
+            Dashboard.usermanagementBTN.Visible = isAdmin
             Dashboard.Show()
+
+            Session.loginTime = DateTime.Now
+            Session.CurrentUser = UserSession.FullName
 
         Else
             MsgBox("Incorrect Credential", MsgBoxStyle.Critical)
@@ -79,12 +97,5 @@ Public Class login
         End If
     End Sub
 
-    Private Sub PictureBox2_Click(sender As Object, e As EventArgs) Handles PictureBox2.Click
-
-    End Sub
-
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-
-    End Sub
 
 End Class

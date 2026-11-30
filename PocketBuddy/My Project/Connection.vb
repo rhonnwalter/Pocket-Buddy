@@ -7,10 +7,10 @@ Module Connection
     Public query As String
     Public dr As SqlDataReader
 
-    Sub connect()
+    Sub Connect()
         Try
             If sqlconn.State = ConnectionState.Open Then sqlconn.Close()
-            sqlconn.ConnectionString = "Server=LAPTOP-BTPMFN1N\SQLEXPRESS; Database=S5B2_DA_COOLPALS; Trusted_Connection=True; MultipleActiveResultSets=True;"
+            sqlconn.ConnectionString = "SERVER=LAPTOP-BTPMFN1N\SQLEXPRESS; Database=S5B2_DA_COOLPALS; Trusted_Connection=True; MultipleActiveResultSets=True;"
             sqlconn.Open()
         Catch ex As Exception
             MsgBox(ex.Message)
